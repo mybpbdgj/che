@@ -50,7 +50,7 @@ jobs:
       # مرحله ۱: جمع‌آوری
       - name: Collect links
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_PAT: ${{ secrets.GH_PAT }}
         run: |
           python scripts/collect.py \
             --limit 500 \
