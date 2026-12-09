@@ -1,0 +1,219 @@
+
+name: VLESS Auto Collector
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vless-collector
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: Collect and Test VLESS
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+
+      # ----------------------------------------
+      # 1. Checkout repository
+      # ----------------------------------------
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # ----------------------------------------
+      # 2. Setup Python
+      # ----------------------------------------
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      # ----------------------------------------
+      # 3. Install dependencies
+      # ----------------------------------------
+      - name: Install dependencies
+        run: |
+          set -e
+
+          python -m pip install --upgrade pip
+          pip install -r scripts/requirements.txt
+
+      # ----------------------------------------
+      # 4. Download Xray
+      # ----------------------------------------
+      - name: Download Xray
+        run: |
+          set -e
+
+          mkdir -p xray
+
+          XRAY_VERSION="v1.8.24"
+
+          URL="https://github.com/XTLS/Xray-core/releases/download/${XRAY_VERSION}/Xray-linux-64.zip"
+
+          curl -fL --retry 3 --retry-delay 3 "$URL" -o xray.zip
+
+          unzip -oq xray.zip -d xray
+
+          chmod +x xray/xray
+
+          rm -f xray.zip
+
+      # ----------------------------------------
+      # 5. Verify Xray
+      # ----------------------------------------
+      - name: Verify Xray
+        run: |
+          set -e
+
+          ./xray/xray version
+
+      # ----------------------------------------
+      # 6. Prepare directories
+      # ----------------------------------------
+      - name: Prepare directories
+        run: |
+          mkdir -p data output
+
+      # ----------------------------------------
+      # 7. Collect VLESS links
+      # ----------------------------------------
+      - name: Collect VLESS links
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          set -e
+
+          python scripts/collect.py \
+            --limit 500 \
+            --max-repos 100 \
+            --out data/links.json \
+            --known data/known_repos.json
+
+          test -s data/links.json
+
+      # ----------------------------------------
+      # 8. Validate collected links
+      # ----------------------------------------
+      - name: Validate structure
+        run: |
+          set -e
+
+          python scripts/validate.py \
+            --input data/links.json \
+            --out data/links_valid.json \
+            --reject-out data/links_rejected.json
+
+          test -s data/links_valid.json
+
+      # ----------------------------------------
+      # 9. Test VLESS using Xray
+      # ----------------------------------------
+      - name: Test with Xray
+        run: |
+          set -e
+
+          python scripts/test_xray.py \
+            --input data/links_valid.json \
+            --xray ./xray/xray \
+            --workers 8 \
+            --timeout 10 \
+            --out output/vless_healthy.txt \
+            --json-out output/vless_healthy.json \
+            --report output/report.json
+
+      # ----------------------------------------
+      # 10. Validate test outputs
+      # ----------------------------------------
+      - name: Verify test outputs
+        run: |
+          set -e
+
+          if [ ! -f output/vless_healthy.txt ]; then
+            echo "ERROR: Healthy output file missing"
+            exit 1
+          fi
+
+          if [ ! -f output/vless_healthy.json ]; then
+            echo "ERROR: Healthy JSON file missing"
+            exit 1
+          fi
+
+          if [ ! -f output/report.json ]; then
+            echo "ERROR: Report file missing"
+            exit 1
+          fi
+
+          echo "Healthy configurations:"
+          wc -l < output/vless_healthy.txt
+
+      # ----------------------------------------
+      # 11. Commit results
+      # ----------------------------------------
+      - name: Commit results
+        run: |
+          set -e
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Preserve previous results if no healthy config exists
+          if [ ! -s output/vless_healthy.txt ]; then
+            echo "WARNING: No healthy configurations found."
+            echo "Previous results will be preserved."
+            exit 0
+          fi
+
+          # Stage collected data and outputs
+          git add data/ output/
+
+          # Skip commit if nothing changed
+          if git diff --cached --quiet; then
+            echo "No changes detected."
+            exit 0
+          fi
+
+          # Count healthy configurations
+          HEALTHY_COUNT=$(grep -cve '^[[:space:]]*$' output/vless_healthy.txt || true)
+
+          # Commit
+          git commit -m "chore: update $(date -u +%Y-%m-%dT%H:%M:%SZ) — ${HEALTHY_COUNT} healthy"
+
+          # Push changes
+          git push origin HEAD:${GITHUB_REF_NAME}
+
+      # ----------------------------------------
+      # 12. Summary
+      # ----------------------------------------
+      - name: Workflow summary
+        if: always()
+        run: |
+          echo "## VLESS Collector Results" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          if [ -f output/vless_healthy.txt ]; then
+            COUNT=$(grep -cve '^[[:space:]]*$' output/vless_healthy.txt || true)
+            echo "- Healthy configurations: $COUNT" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- Healthy configurations: Output unavailable" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          if [ -f data/links.json ]; then
+            echo "- Collection completed" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- Collection unavailable" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+          echo "- Run date: $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_STEP_SUMMARY"
