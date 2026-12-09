@@ -18,27 +18,23 @@ jobs:
     timeout-minutes: 40
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-python@v5
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
           cache: 'pip'
 
       - name: Install deps
-        run: pip install -r scripts/requirements.txt
-
-      - name: Cache Xray binary
-        id: cache-xray
-        uses: actions/cache@v4
-        with:
-          path: xray/
-          key: xray-v1.8.24-linux-64
+        run: |
+          pip install --upgrade pip
+          pip install -r scripts/requirements.txt
 
       - name: Download Xray
-        if: steps.cache-xray.outputs.cache-hit != 'true'
         run: |
           wget -q https://github.com/XTLS/Xray-core/releases/download/v1.8.24/Xray-linux-64.zip -O xray.zip
           unzip -q xray.zip -d xray
@@ -46,6 +42,9 @@ jobs:
 
       - name: Verify Xray
         run: ./xray/xray version
+
+      - name: Prepare dirs
+        run: mkdir -p data output
 
       # مرحله ۱: جمع‌آوری
       - name: Collect links
@@ -91,6 +90,11 @@ jobs:
           fi
 
           git add data/ output/
-          git diff --staged --quiet && echo "بدون تغییر" && exit 0
-          git commit -m "chore: update $(date -u +%Y-%m-%dT%H:%M:%SZ) — $(wc -l < output/vless_healthy.txt) healthy"
+          if git diff --staged --quiet; then
+            echo "بدون تغییر، commit لازم نیست"
+            exit 0
+          fi
+
+          HEALTHY_COUNT=$(wc -l < output/vless_healthy.txt)
+          git commit -m "chore: update $(date -u +%Y-%m-%dT%H:%M:%SZ) — ${HEALTHY_COUNT} healthy"
           git push
