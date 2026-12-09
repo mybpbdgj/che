@@ -1,0 +1,96 @@
+name: VLESS Auto Collector
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vless-collector
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install deps
+        run: pip install -r scripts/requirements.txt
+
+      - name: Cache Xray binary
+        id: cache-xray
+        uses: actions/cache@v4
+        with:
+          path: xray/
+          key: xray-v1.8.24-linux-64
+
+      - name: Download Xray
+        if: steps.cache-xray.outputs.cache-hit != 'true'
+        run: |
+          wget -q https://github.com/XTLS/Xray-core/releases/download/v1.8.24/Xray-linux-64.zip -O xray.zip
+          unzip -q xray.zip -d xray
+          chmod +x xray/xray
+
+      - name: Verify Xray
+        run: ./xray/xray version
+
+      # مرحله ۱: جمع‌آوری
+      - name: Collect links
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          python scripts/collect.py \
+            --limit 500 \
+            --max-repos 100 \
+            --out data/links.json \
+            --known data/known_repos.json
+
+      # مرحله ۲: اعتبارسنجی ساختاری
+      - name: Validate structure
+        run: |
+          python scripts/validate.py \
+            --input data/links.json \
+            --out data/links_valid.json \
+            --reject-out data/links_rejected.json
+
+      # مرحله ۳: تست واقعی
+      - name: Test with Xray
+        run: |
+          python scripts/test_xray.py \
+            --input data/links_valid.json \
+            --xray ./xray/xray \
+            --workers 16 \
+            --timeout 6 \
+            --out output/vless_healthy.txt \
+            --json-out output/vless_healthy.json \
+            --report output/report.json
+
+      # مرحله ۴: Commit با محافظت از خروجی قبلی
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # اگر خروجی جدید خالی بود، به commit قبلی دست نزن
+          if [ ! -s output/vless_healthy.txt ]; then
+            echo "⚠️ خروجی خالی است، از commit صرف‌نظر می‌کنیم"
+            exit 0
+          fi
+
+          git add data/ output/
+          git diff --staged --quiet && echo "بدون تغییر" && exit 0
+          git commit -m "chore: update $(date -u +%Y-%m-%dT%H:%M:%SZ) — $(wc -l < output/vless_healthy.txt) healthy"
+          git push
