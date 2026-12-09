@@ -9,63 +9,46 @@ import subprocess
 import sys
 import tempfile
 import time
-import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import requests
 
+from common import parse_vless
+
 TEST_URL = "http://www.gstatic.com/generate_204"
 MAX_LATENCY_MS = 3000
-
-
-def parse_vless(link):
-    try:
-        u = urllib.parse.urlparse(link)
-        if u.scheme != "vless" or not u.username or not u.hostname or not u.port:
-            return None
-        params = dict(urllib.parse.parse_qsl(u.query))
-        return {
-            "uuid": u.username, "host": u.hostname, "port": u.port,
-            "network": params.get("type", "tcp"),
-            "security": params.get("security", "none"),
-            "sni": params.get("sni") or params.get("host") or u.hostname,
-            "path": urllib.parse.unquote(params.get("path", "/")),
-            "host_header": params.get("host", ""),
-            "service_name": params.get("serviceName", ""),
-            "flow": params.get("flow", ""),
-            "fp": params.get("fp", ""),
-            "pbk": params.get("pbk", ""),
-            "sid": params.get("sid", ""),
-            "alpn": params.get("alpn", "").split(",") if params.get("alpn") else [],
-            "allowInsecure": params.get("allowInsecure", "0") == "1",
-        }
-    except Exception:
-        return None
 
 
 def build_config(cfg, socks_port):
     stream = {"network": cfg["network"], "security": cfg["security"]}
 
     if cfg["security"] == "tls":
-        stream["tlsSettings"] = {"serverName": cfg["sni"], "allowInsecure": cfg["allowInsecure"]}
+        stream["tlsSettings"] = {
+            "serverName": cfg["sni"],
+            "allowInsecure": cfg["allowInsecure"],
+        }
         if cfg["alpn"]:
             stream["tlsSettings"]["alpn"] = cfg["alpn"]
         if cfg["fp"]:
             stream["tlsSettings"]["fingerprint"] = cfg["fp"]
     elif cfg["security"] == "reality":
         stream["realitySettings"] = {
-            "serverName": cfg["sni"], "fingerprint": cfg["fp"] or "chrome",
-            "publicKey": cfg["pbk"], "shortId": cfg["sid"], "spiderX": "/",
+            "serverName": cfg["sni"],
+            "fingerprint": cfg["fp"] or "chrome",
+            "publicKey": cfg["pbk"],
+            "shortId": cfg["sid"],
+            "spiderX": "/",
         }
 
-    if cfg["network"] == "ws":
+    net = cfg["network"]
+    if net == "ws":
         stream["wsSettings"] = {
             "path": cfg["path"] or "/",
             "headers": {"Host": cfg["host_header"] or cfg["sni"]},
         }
-    elif cfg["network"] == "grpc":
+    elif net == "grpc":
         stream["grpcSettings"] = {"serviceName": cfg["service_name"]}
-    elif cfg["network"] in ("tcp", "raw") and cfg["host_header"]:
+    elif net in ("tcp", "raw") and cfg["host_header"]:
         stream["tcpSettings"] = {
             "header": {"type": "http", "request": {"headers": {"Host": [cfg["host_header"]]}}},
         }
@@ -77,7 +60,9 @@ def build_config(cfg, socks_port):
     return {
         "log": {"loglevel": "error"},
         "inbounds": [{
-            "listen": "127.0.0.1", "port": socks_port, "protocol": "socks",
+            "listen": "127.0.0.1",
+            "port": socks_port,
+            "protocol": "socks",
             "settings": {"auth": "noauth", "udp": False},
         }],
         "outbounds": [{
@@ -89,7 +74,10 @@ def build_config(cfg, socks_port):
 
 
 def free_port():
-    s = socket.socket(); s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]; s.close()
+    s = socket.socket()
+    s.bind(("127.0.0.1", 0))
+    p = s.getsockname()[1]
+    s.close()
     return p
 
 
@@ -108,7 +96,8 @@ def test_one(link, xray_path, timeout):
     try:
         proc = subprocess.Popen(
             [xray_path, "-c", cfg_path],
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
         )
         for _ in range(20):
             if proc.poll() is not None:
@@ -121,8 +110,10 @@ def test_one(link, xray_path, timeout):
         else:
             return link, False, "socks_timeout", 0
 
-        proxies = {"http": f"socks5h://127.0.0.1:{socks_port}",
-                   "https": f"socks5h://127.0.0.1:{socks_port}"}
+        proxies = {
+            "http": f"socks5h://127.0.0.1:{socks_port}",
+            "https": f"socks5h://127.0.0.1:{socks_port}",
+        }
         t0 = time.time()
         try:
             r = requests.get(TEST_URL, proxies=proxies, timeout=timeout, allow_redirects=False)
@@ -165,32 +156,29 @@ def main():
     print(f"🧪 تست {len(links)} کانفیگ با {args.workers} worker", file=sys.stderr)
     healthy, dead = [], []
 
-    with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futures = {ex.submit(test_one, ln, args.xray, args.timeout): ln for ln in links}
-        for i, fut in enumerate(as_completed(futures), 1):
-            link, ok, reason, latency = fut.result()
-            if ok:
-                healthy.append({"link": link, "latency_ms": latency})
-            else:
-                dead.append({"link": link, "reason": reason})
-            if i % 20 == 0:
-                print(f"  {i}/{len(links)} — سالم: {len(healthy)}", file=sys.stderr)
+    if links:
+        with ThreadPoolExecutor(max_workers=args.workers) as ex:
+            futures = {ex.submit(test_one, ln, args.xray, args.timeout): ln for ln in links}
+            for i, fut in enumerate(as_completed(futures), 1):
+                link, ok, reason, latency = fut.result()
+                if ok:
+                    healthy.append({"link": link, "latency_ms": latency})
+                else:
+                    dead.append({"link": link, "reason": reason})
+                if i % 20 == 0:
+                    print(f"  {i}/{len(links)} — سالم: {len(healthy)}", file=sys.stderr)
 
-    # مرتب‌سازی سالم‌ها بر اساس سرعت
     healthy.sort(key=lambda x: x["latency_ms"])
 
-    os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
 
-    # TXT (برای ساب)
     with open(args.out, "w") as f:
         for h in healthy:
             f.write(h["link"] + "\n")
 
-    # JSON (با متادیتا)
     with open(args.json_out, "w") as f:
         json.dump(healthy, f, indent=2, ensure_ascii=False)
 
-    # Report
     report = {
         "tested": len(links),
         "healthy": len(healthy),
