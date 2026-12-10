@@ -52,10 +52,6 @@
     "reason": "bad_security:false"
   },
   {
-    "link": "vless://03dc60cb-a8d4-4226-93fe-0e6cbf77fe5a@uspanel.unixzone.us:30016?fp=chrome&host=uspanel.unixzone.us&path=%2Fusserver&security=false&type=ws#US",
-    "reason": "bad_security:false"
-  },
-  {
     "link": "vless://09a07693-f802-4607-ba0a-472f1370d123@[2a03:90",
     "reason": "malformed_uri"
   },
