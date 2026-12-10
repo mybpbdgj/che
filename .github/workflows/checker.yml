@@ -1,4 +1,3 @@
-
 name: VLESS Auto Collector
 
 on:
@@ -29,6 +28,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: true
 
       # ----------------------------------------
       # 2. Setup Python
@@ -46,7 +46,6 @@ jobs:
       - name: Install dependencies
         run: |
           set -e
-
           python -m pip install --upgrade pip
           pip install -r scripts/requirements.txt
 
@@ -56,19 +55,12 @@ jobs:
       - name: Download Xray
         run: |
           set -e
-
           mkdir -p xray
-
           XRAY_VERSION="v1.8.24"
-
           URL="https://github.com/XTLS/Xray-core/releases/download/${XRAY_VERSION}/Xray-linux-64.zip"
-
           curl -fL --retry 3 --retry-delay 3 "$URL" -o xray.zip
-
           unzip -oq xray.zip -d xray
-
           chmod +x xray/xray
-
           rm -f xray.zip
 
       # ----------------------------------------
@@ -77,7 +69,6 @@ jobs:
       - name: Verify Xray
         run: |
           set -e
-
           ./xray/xray version
 
       # ----------------------------------------
@@ -95,13 +86,11 @@ jobs:
           GH_PAT: ${{ secrets.GH_PAT }}
         run: |
           set -e
-
           python scripts/collect.py \
             --limit 500 \
             --max-repos 100 \
             --out data/links.json \
             --known data/known_repos.json
-
           test -s data/links.json
 
       # ----------------------------------------
@@ -110,12 +99,10 @@ jobs:
       - name: Validate structure
         run: |
           set -e
-
           python scripts/validate.py \
             --input data/links.json \
             --out data/links_valid.json \
             --reject-out data/links_rejected.json
-
           test -s data/links_valid.json
 
       # ----------------------------------------
@@ -124,7 +111,6 @@ jobs:
       - name: Test with Xray
         run: |
           set -e
-
           python scripts/test_xray.py \
             --input data/links_valid.json \
             --xray ./xray/xray \
@@ -140,27 +126,23 @@ jobs:
       - name: Verify test outputs
         run: |
           set -e
-
           if [ ! -f output/vless_healthy.txt ]; then
             echo "ERROR: Healthy output file missing"
             exit 1
           fi
-
           if [ ! -f output/vless_healthy.json ]; then
             echo "ERROR: Healthy JSON file missing"
             exit 1
           fi
-
           if [ ! -f output/report.json ]; then
             echo "ERROR: Report file missing"
             exit 1
           fi
-
           echo "Healthy configurations:"
           wc -l < output/vless_healthy.txt
 
       # ----------------------------------------
-      # 11. Commit results
+      # 11. Commit results (with pull/rebase protection)
       # ----------------------------------------
       - name: Commit results
         run: |
@@ -188,11 +170,22 @@ jobs:
           # Count healthy configurations
           HEALTHY_COUNT=$(grep -cve '^[[:space:]]*$' output/vless_healthy.txt || true)
 
-          # Commit
+          # Commit locally
           git commit -m "chore: update $(date -u +%Y-%m-%dT%H:%M:%SZ) — ${HEALTHY_COUNT} healthy"
 
-          # Push changes
-          git push origin HEAD:${GITHUB_REF_NAME}
+          # ★★★ همگام‌سازی با remote قبل از push ★★★
+          git fetch origin "${GITHUB_REF_NAME}"
+
+          # اگر rebase ممکن بود، انجام بده؛ در تعارض، از تغییرات remote استفاده کن
+          if ! git rebase "origin/${GITHUB_REF_NAME}" 2>/dev/null; then
+            echo "⚠️ rebase با تعارض مواجه شد، از نسخه remote استفاده می‌کنیم"
+            git rebase --abort || true
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            exit 0
+          fi
+
+          # Push نهایی
+          git push origin "HEAD:${GITHUB_REF_NAME}"
 
       # ----------------------------------------
       # 12. Summary
