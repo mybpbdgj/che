@@ -2,8 +2,8 @@ name: VLESS Auto Collector
 
 on:
   schedule:
-    - cron: '0 */3 * * *'
-
+    # هر سه ساعت؛ زمان‌بندی GitHub Actions بر مبنای UTC است.
+    - cron: "0 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,198 +15,161 @@ concurrency:
 
 jobs:
   collect:
-    name: Collect and Test VLESS
+    name: Collect, validate and test VLESS
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
 
     steps:
-
-      # ----------------------------------------
-      # 1. Checkout repository
-      # ----------------------------------------
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
           persist-credentials: true
 
-      # ----------------------------------------
-      # 2. Setup Python
-      # ----------------------------------------
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
           cache: pip
           cache-dependency-path: scripts/requirements.txt
 
-      # ----------------------------------------
-      # 3. Install dependencies
-      # ----------------------------------------
       - name: Install dependencies
         run: |
-          set -e
           python -m pip install --upgrade pip
           pip install -r scripts/requirements.txt
 
-      # ----------------------------------------
-      # 4. Download Xray
-      # ----------------------------------------
       - name: Download Xray
+        env:
+          XRAY_VERSION: "v1.8.24"
         run: |
-          set -e
+          set -euo pipefail
           mkdir -p xray
-          XRAY_VERSION="v1.8.24"
           URL="https://github.com/XTLS/Xray-core/releases/download/${XRAY_VERSION}/Xray-linux-64.zip"
-          curl -fL --retry 3 --retry-delay 3 "$URL" -o xray.zip
-          unzip -oq xray.zip -d xray
+          curl -fL --retry 4 --retry-all-errors --retry-delay 3 "$URL" -o /tmp/xray.zip
+          unzip -oq /tmp/xray.zip -d xray
           chmod +x xray/xray
-          rm -f xray.zip
-
-      # ----------------------------------------
-      # 5. Verify Xray
-      # ----------------------------------------
-      - name: Verify Xray
-        run: |
-          set -e
           ./xray/xray version
 
-      # ----------------------------------------
-      # 6. Prepare directories
-      # ----------------------------------------
       - name: Prepare directories
-        run: |
-          mkdir -p data output
+        run: mkdir -p data output
 
-      # ----------------------------------------
-      # 7. Collect VLESS links
-      # ----------------------------------------
       - name: Collect VLESS links
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          set -e
+          set -euo pipefail
           python scripts/collect.py \
             --limit 500 \
             --max-repos 100 \
+            --max-files-per-repo 40 \
             --out data/links.json \
             --known data/known_repos.json
-          test -s data/links.json
+          test -f data/links.json
 
-      # ----------------------------------------
-      # 8. Validate collected links
-      # ----------------------------------------
-      - name: Validate structure
+      - name: Validate links
         run: |
-          set -e
+          set -euo pipefail
           python scripts/validate.py \
             --input data/links.json \
             --out data/links_valid.json \
             --reject-out data/links_rejected.json
-          test -s data/links_valid.json
+          test -f data/links_valid.json
 
-      # ----------------------------------------
-      # 9. Test VLESS using Xray
-      # ----------------------------------------
       - name: Test with Xray
         run: |
-          set -e
+          set -euo pipefail
           python scripts/test_xray.py \
             --input data/links_valid.json \
             --xray ./xray/xray \
             --workers 8 \
             --timeout 10 \
+            --startup-timeout 6 \
+            --max-latency 3000 \
             --out output/vless_healthy.txt \
             --json-out output/vless_healthy.json \
+            --slow-out output/vless_slow.txt \
+            --slow-json-out output/vless_slow.json \
             --report output/report.json
 
-      # ----------------------------------------
-      # 10. Validate test outputs
-      # ----------------------------------------
-      - name: Verify test outputs
+      - name: Verify outputs
         run: |
-          set -e
-          if [ ! -f output/vless_healthy.txt ]; then
-            echo "ERROR: Healthy output file missing"
-            exit 1
-          fi
-          if [ ! -f output/vless_healthy.json ]; then
-            echo "ERROR: Healthy JSON file missing"
-            exit 1
-          fi
-          if [ ! -f output/report.json ]; then
-            echo "ERROR: Report file missing"
-            exit 1
-          fi
-          echo "Healthy configurations:"
-          wc -l < output/vless_healthy.txt
+          set -euo pipefail
+          test -f output/vless_healthy.txt
+          test -f output/vless_healthy.json
+          test -f output/vless_slow.txt
+          test -f output/vless_slow.json
+          test -f output/report.json
+          echo "Healthy: $(wc -l < output/vless_healthy.txt)"
+          echo "Slow: $(wc -l < output/vless_slow.txt)"
 
-      # ----------------------------------------
-      # 11. Commit results (with pull/rebase protection)
-      # ----------------------------------------
-      - name: Commit results
+      - name: Commit latest results
+        env:
+          BRANCH_NAME: ${{ github.ref_name }}
         run: |
-          set -e
-
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Preserve previous results if no healthy config exists
-          if [ ! -s output/vless_healthy.txt ]; then
-            echo "WARNING: No healthy configurations found."
-            echo "Previous results will be preserved."
-            exit 0
-          fi
-
-          # Stage collected data and outputs
+          # خروجی‌ها هر اجرا بازنویسی می‌شوند؛ فایل‌های خروجی قبلی در مخزن باقی نمی‌مانند.
           git add data/ output/
-
-          # Skip commit if nothing changed
           if git diff --cached --quiet; then
-            echo "No changes detected."
+            echo "No changes to commit."
             exit 0
           fi
 
-          # Count healthy configurations
           HEALTHY_COUNT=$(grep -cve '^[[:space:]]*$' output/vless_healthy.txt || true)
+          SLOW_COUNT=$(grep -cve '^[[:space:]]*$' output/vless_slow.txt || true)
+          git commit -m "chore: refresh VLESS results — healthy ${HEALTHY_COUNT}, slow ${SLOW_COUNT}"
 
-          # Commit locally
-          git commit -m "chore: update $(date -u +%Y-%m-%dT%H:%M:%SZ) — ${HEALTHY_COUNT} healthy"
-
-          # ★★★ همگام‌سازی با remote قبل از push ★★★
-          git fetch origin "${GITHUB_REF_NAME}"
-
-          # اگر rebase ممکن بود، انجام بده؛ در تعارض، از تغییرات remote استفاده کن
-          if ! git rebase "origin/${GITHUB_REF_NAME}" 2>/dev/null; then
-            echo "⚠️ rebase با تعارض مواجه شد، از نسخه remote استفاده می‌کنیم"
-            git rebase --abort || true
-            git reset --hard "origin/${GITHUB_REF_NAME}"
-            exit 0
+          # در صورت تغییر هم‌زمان شاخه، چند بار rebase و push را امتحان کن.
+          pushed=false
+          for attempt in 1 2 3; do
+            git fetch origin "$BRANCH_NAME"
+            if ! git rebase "origin/$BRANCH_NAME"; then
+              git rebase --abort
+              echo "Rebase conflict; stopping to avoid silently discarding generated results."
+              exit 1
+            fi
+            if git push origin "HEAD:$BRANCH_NAME"; then
+              pushed=true
+              break
+            fi
+            echo "Push attempt $attempt failed; retrying..."
+            sleep $((attempt * 3))
+          done
+          if [ "$pushed" != "true" ]; then
+            echo "Unable to push generated results after retries."
+            exit 1
           fi
 
-          # Push نهایی
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Upload run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vless-results-${{ github.run_number }}
+          path: |
+            data/links.json
+            data/links_valid.json
+            data/links_rejected.json
+            output/
+          if-no-files-found: warn
+          retention-days: 7
 
-      # ----------------------------------------
-      # 12. Summary
-      # ----------------------------------------
       - name: Workflow summary
         if: always()
         run: |
           echo "## VLESS Collector Results" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-
-          if [ -f output/vless_healthy.txt ]; then
-            COUNT=$(grep -cve '^[[:space:]]*$' output/vless_healthy.txt || true)
-            echo "- Healthy configurations: $COUNT" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "- Healthy configurations: Output unavailable" >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-          if [ -f data/links.json ]; then
-            echo "- Collection completed" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "- Collection unavailable" >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-          echo "- Run date: $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_STEP_SUMMARY"
+          for file in output/report.json; do
+            if [ -f "$file" ]; then
+              python - "$file" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, sys
+          d=json.load(open(sys.argv[1]))
+          for key in ("tested","healthy","slow","failed","avg_latency_ms","successful_ratio","timestamp"):
+              print(f"- {key}: {d.get(key)}")
+          PY
+            else
+              echo "- Report unavailable" >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
