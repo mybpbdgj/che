@@ -11,18 +11,18 @@
   "Au1rxx/free-vpn-subscriptions": {
     "default_branch": "main",
     "first_seen": "2026-12-10T10:52:31.687081+00:00",
-    "last_checked": "2026-12-10T10:52:31.687081+00:00",
+    "last_checked": "2026-12-10T15:53:54.362580+00:00",
     "last_link_count": 2,
-    "last_seen": "2026-12-10T10:52:31.687081+00:00",
-    "updated_at": "2026-12-10T10:35:31Z"
+    "last_seen": "2026-12-10T15:53:54.362580+00:00",
+    "updated_at": "2026-12-10T15:10:35Z"
   },
   "Axieyun/clash-switch": {
     "default_branch": "main",
     "first_seen": "2026-12-10T10:52:38.393390+00:00",
-    "last_checked": "2026-12-10T10:52:38.393390+00:00",
+    "last_checked": "2026-12-10T15:54:14.040355+00:00",
     "last_link_count": 0,
-    "last_seen": "2026-12-10T10:52:38.393390+00:00",
-    "updated_at": "2026-12-10T10:21:20Z"
+    "last_seen": "2026-12-10T15:54:14.040355+00:00",
+    "updated_at": "2026-12-10T14:49:23Z"
   },
   "Floxu1/UAC-SNI-Spoofer-Windows": {
     "default_branch": "main",
@@ -35,18 +35,42 @@
   "MHSanaei/3x-ui": {
     "default_branch": "main",
     "first_seen": "2026-12-10T10:32:31.904791+00:00",
-    "last_checked": "2026-12-10T10:52:36.996302+00:00",
+    "last_checked": "2026-12-10T15:54:04.447242+00:00",
     "last_link_count": 26,
-    "last_seen": "2026-12-10T10:52:36.996302+00:00",
-    "updated_at": "2026-12-10T10:34:53Z"
+    "last_seen": "2026-12-10T15:54:04.447242+00:00",
+    "updated_at": "2026-12-10T15:04:08Z"
   },
   "awesome-vpn/awesome-vpn": {
     "default_branch": "master",
     "first_seen": "2026-12-10T10:52:43.030614+00:00",
-    "last_checked": "2026-12-10T10:52:43.030614+00:00",
+    "last_checked": "2026-12-10T15:53:25.860958+00:00",
     "last_link_count": 0,
-    "last_seen": "2026-12-10T10:52:43.030614+00:00",
-    "updated_at": "2026-12-10T09:51:59Z"
+    "last_seen": "2026-12-10T15:53:25.860958+00:00",
+    "updated_at": "2026-12-10T15:47:25Z"
+  },
+  "barry-far/V2ray-Config": {
+    "default_branch": "main",
+    "first_seen": "2026-12-10T15:54:28.213357+00:00",
+    "last_checked": "2026-12-10T15:54:28.213357+00:00",
+    "last_link_count": 16591,
+    "last_seen": "2026-12-10T15:54:28.213357+00:00",
+    "updated_at": "2026-12-10T14:46:52Z"
+  },
+  "chenhg5/linker": {
+    "default_branch": "main",
+    "first_seen": "2026-12-10T15:53:31.708032+00:00",
+    "last_checked": "2026-12-10T15:53:31.708032+00:00",
+    "last_link_count": 0,
+    "last_seen": "2026-12-10T15:53:31.708032+00:00",
+    "updated_at": "2026-12-10T15:46:00Z"
+  },
+  "everett7623/airport-recommendations-2026": {
+    "default_branch": "main",
+    "first_seen": "2026-12-10T15:53:44.680874+00:00",
+    "last_checked": "2026-12-10T15:53:44.680874+00:00",
+    "last_link_count": 0,
+    "last_seen": "2026-12-10T15:53:44.680874+00:00",
+    "updated_at": "2026-12-10T15:20:37Z"
   },
   "fscarmen/sing-box": {
     "default_branch": "main",
@@ -56,6 +80,30 @@
     "last_seen": "2026-12-10T10:52:39.256172+00:00",
     "updated_at": "2026-12-10T10:05:02Z"
   },
+  "hoaxisr/awg-manager": {
+    "default_branch": "develop",
+    "first_seen": "2026-12-10T15:54:13.215598+00:00",
+    "last_checked": "2026-12-10T15:54:13.215598+00:00",
+    "last_link_count": 80,
+    "last_seen": "2026-12-10T15:54:13.215598+00:00",
+    "updated_at": "2026-12-10T14:57:31Z"
+  },
+  "hoaxisr/firc": {
+    "default_branch": "main",
+    "first_seen": "2026-12-10T15:53:41.632202+00:00",
+    "last_checked": "2026-12-10T15:53:41.632202+00:00",
+    "last_link_count": 88,
+    "last_seen": "2026-12-10T15:53:41.632202+00:00",
+    "updated_at": "2026-12-10T15:40:06Z"
+  },
+  "igareck/vpn-configs-for-russia": {
+    "default_branch": "main",
+    "first_seen": "2026-12-10T15:54:21.527861+00:00",
+    "last_checked": "2026-12-10T15:54:21.527861+00:00",
+    "last_link_count": 60,
+    "last_seen": "2026-12-10T15:54:21.527861+00:00",
+    "updated_at": "2026-12-10T14:47:31Z"
+  },
   "mehdirzfx/v2ray-sub": {
     "default_branch": "main",
     "first_seen": "2026-12-10T10:52:40.444732+00:00",
@@ -64,13 +112,45 @@
     "last_seen": "2026-12-10T10:52:40.444732+00:00",
     "updated_at": "2026-12-10T10:04:07Z"
   },
+  "oviron/flint": {
+    "default_branch": "main",
+    "first_seen": "2026-12-10T15:53:34.245073+00:00",
+    "last_checked": "2026-12-10T15:53:34.245073+00:00",
+    "last_link_count": 3,
+    "last_seen": "2026-12-10T15:53:34.245073+00:00",
+    "updated_at": "2026-12-10T15:40:16Z"
+  },
+  "ripienaar/free-for-dev": {
+    "default_branch": "master",
+    "first_seen": "2026-12-10T15:53:22.328060+00:00",
+    "last_checked": "2026-12-10T15:53:22.328060+00:00",
+    "last_link_count": 0,
+    "last_seen": "2026-12-10T15:53:22.328060+00:00",
+    "updated_at": "2026-12-10T15:47:53Z"
+  },
+  "serhii-londar/open-source-mac-os-apps": {
+    "default_branch": "master",
+    "first_seen": "2026-12-10T15:53:19.450018+00:00",
+    "last_checked": "2026-12-10T15:53:19.450018+00:00",
+    "last_link_count": 0,
+    "last_seen": "2026-12-10T15:53:19.450018+00:00",
+    "updated_at": "2026-12-10T15:52:53Z"
+  },
+  "splatedk-web/vless-splate-configs-country": {
+    "default_branch": "main",
+    "first_seen": "2026-12-10T15:53:21.539137+00:00",
+    "last_checked": "2026-12-10T15:53:21.539137+00:00",
+    "last_link_count": 293,
+    "last_seen": "2026-12-10T15:53:21.539137+00:00",
+    "updated_at": "2026-12-10T15:50:16Z"
+  },
   "zhaoyang51/vpn-tizi-fanqiang": {
     "default_branch": "main",
     "first_seen": "2026-12-10T10:52:37.680127+00:00",
-    "last_checked": "2026-12-10T10:52:37.680127+00:00",
+    "last_checked": "2026-12-10T15:53:42.585062+00:00",
     "last_link_count": 0,
-    "last_seen": "2026-12-10T10:52:37.680127+00:00",
-    "updated_at": "2026-12-10T10:32:53Z"
+    "last_seen": "2026-12-10T15:53:42.585062+00:00",
+    "updated_at": "2026-12-10T15:37:15Z"
   },
   "zhuhaiuk/free-nodes": {
     "default_branch": "main",
