@@ -1,50 +1,39 @@
 #!/usr/bin/env python3
-"""جستجوی خودکار ریپوها، استخراج لینک‌ها با اولویت‌بندی فایل و حفظ ریپوهای موفق."""
+"""جست‌وجوی GitHub، استخراج لینک‌ها و نگهداری تاریخچه مخازن موفق."""
 import argparse
 import json
 import os
 import re
 import sys
 from datetime import datetime, timedelta, timezone
+from urllib.parse import quote
 
 import requests
 
-from common import request_with_retry, dedup_links
+from common import clean_link, dedup_links, request_with_retry
 
 GITHUB_API = "https://api.github.com"
-
-# regex دقیق برای لینک VLESS (کل لینک را یک‌جا می‌گیرد)
+MAX_FILE_SIZE = 2 * 1024 * 1024
 VLESS_RE = re.compile(
-    r"vless://"
-    r"[^@\s/?#<>\"']+"           # uuid
-    r"@"
-    r"[^:@\s/?#<>\"']+"          # host
-    r":\d+"                       # :port
-    r"(?:\?[^#\s<>\"']*)?"        # query (اختیاری)
-    r"(?:#[^\s<>\"']*)?",         # fragment (اختیاری)
+    r"vless://[^@\s/?#<>\"']+@[^:@\s/?#<>\"']+:\d+(?:\?[^#\s<>\"']*)?(?:#[^\s<>\"']*)?",
     re.IGNORECASE,
 )
-
-# اولویت‌بندی فایل‌ها
 FILE_PRIORITY = [
-    re.compile(r"(^|/)(config|vless|subscription|sub|nodes?|proxies|all)\.(txt|json|yaml|yml)$", re.I),
+    re.compile(r"(^|/)(config|vless|subscription|sub|nodes?|proxies|all)\.(txt|json|yaml|yml|conf|list)$", re.I),
     re.compile(r"(^|/)(config|vless|sub|all)", re.I),
     re.compile(r"\.(txt|json|yaml|yml|conf|list|sub)$", re.I),
     re.compile(r"README\.md$", re.I),
 ]
 
-MAX_FILE_SIZE = 2 * 1024 * 1024
-
 
 def gh_headers(token):
-    h = {"Accept": "application/vnd.github+json", "User-Agent": "vless-collector"}
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "vless-collector"}
     if token:
-        h["Authorization"] = f"Bearer {token}"
-    return h
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
 
 
 def build_queries():
-    """کوئری‌های صحیح GitHub Search API با تاریخ پویا."""
     since = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%d")
     return [
         f"vless in:name,description pushed:>{since}",
@@ -58,25 +47,23 @@ def build_queries():
     ]
 
 
-def search_repos(session, token, max_repos=100):
-    headers = gh_headers(token)
+def search_repos(session, token, max_repos):
     found = {}
-
-    for q in build_queries():
-        print(f"🔍 کوئری: {q}", file=sys.stderr)
+    headers = gh_headers(token)
+    for query in build_queries():
+        print(f"🔎 {query}", file=sys.stderr)
         resp = request_with_retry(
-            session,
-            f"{GITHUB_API}/search/repositories",
+            session, f"{GITHUB_API}/search/repositories",
             headers=headers,
-            params={"q": q, "sort": "updated", "order": "desc", "per_page": 30},
+            params={"q": query, "sort": "updated", "order": "desc", "per_page": 100},
+            max_retries=4,
         )
         if resp is None or not resp.ok:
-            print(f"  ⚠️ ناموفق: {resp.status_code if resp else 'no response'}", file=sys.stderr)
+            print(f"⚠️ جست‌وجو ناموفق: {resp.status_code if resp is not None else 'no response'}", file=sys.stderr)
             continue
         for repo in resp.json().get("items", []):
             found[repo["full_name"]] = repo
-        print(f"  → جمع کل: {len(found)}", file=sys.stderr)
-        if len(found) >= max_repos * 2:
+        if len(found) >= max_repos:
             break
 
     repos = sorted(found.values(), key=lambda r: r.get("updated_at", ""), reverse=True)
@@ -84,163 +71,163 @@ def search_repos(session, token, max_repos=100):
     return repos[:max_repos]
 
 
-def list_repo_files(session, repo, token):
-    """لیست فایل‌ها با SHA آخرین کامیت."""
-    headers = gh_headers(token)
-    owner_repo = repo["full_name"]
-    branch = repo.get("default_branch", "main")
-
-    try:
-        resp = request_with_retry(
-            session,
-            f"{GITHUB_API}/repos/{owner_repo}/commits/{branch}",
-            headers=headers,
-            max_retries=2,
-        )
-        if not resp or not resp.ok:
-            return [], None
-        sha = resp.json()["sha"]
-    except Exception:
-        return [], None
-
-    try:
-        resp = request_with_retry(
-            session,
-            f"{GITHUB_API}/repos/{owner_repo}/git/trees/{sha}?recursive=1",
-            headers=headers,
-            max_retries=2,
-        )
-        if not resp or not resp.ok:
-            return [], sha
-        tree = resp.json().get("tree", [])
-    except Exception:
-        return [], sha
-
-    candidates = []
-    for t in tree:
-        if t["type"] != "blob" or t.get("size", 0) > MAX_FILE_SIZE:
-            continue
-        path = t["path"]
-        priority = len(FILE_PRIORITY)
-        for i, pat in enumerate(FILE_PRIORITY):
-            if pat.search(path):
-                priority = i
-                break
-        else:
-            continue
-        candidates.append({"path": path, "priority": priority, "size": t.get("size", 0)})
-
-    candidates.sort(key=lambda x: (x["priority"], -x["size"]))
-    return candidates, sha
-
-
-def extract_from_repo(session, repo, token):
-    owner_repo = repo["full_name"]
-    files, sha = list_repo_files(session, repo, token)
-    links = set()
-
-    if not sha:
-        return links
-
-    for f in files[:20]:
-        path = f["path"]
-        raw_url = f"https://raw.githubusercontent.com/{owner_repo}/{sha}/{path}"
-        try:
-            resp = request_with_retry(
-                session,
-                raw_url,
-                max_retries=2,
-                timeout=15,
-                headers={"User-Agent": "vless-collector"},
-            )
-            if not resp or not resp.ok:
-                continue
-            if len(resp.content) > MAX_FILE_SIZE:
-                continue
-            text = resp.text
-            for m in VLESS_RE.finditer(text):
-                clean = m.group(0).rstrip(".,;)}]")
-                links.add(clean)
-        except Exception as e:
-            print(f"    ⚠️ {path}: {type(e).__name__}", file=sys.stderr)
-
-    return links
-
-
-def load_known_repos(path):
+def load_known(path):
     if not os.path.exists(path):
         return {}
     try:
-        with open(path) as f:
-            return json.load(f)
-    except Exception:
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError):
         return {}
+
+
+def get_repo_metadata(session, name, token):
+    resp = request_with_retry(
+        session, f"{GITHUB_API}/repos/{name}",
+        headers=gh_headers(token), max_retries=3,
+    )
+    if resp is not None and resp.ok:
+        data = resp.json()
+        return {"full_name": data["full_name"], "default_branch": data.get("default_branch", "main")}
+    return None
+
+
+def list_repo_files(session, repo, token, max_files):
+    owner_repo = repo["full_name"]
+    branch = repo.get("default_branch") or "main"
+    headers = gh_headers(token)
+
+    commit = request_with_retry(
+        session, f"{GITHUB_API}/repos/{owner_repo}/commits/{quote(branch, safe='')}",
+        headers=headers, max_retries=3,
+    )
+    if commit is None or not commit.ok:
+        return [], None
+    sha = commit.json().get("sha")
+    if not sha:
+        return [], None
+
+    tree_resp = request_with_retry(
+        session, f"{GITHUB_API}/repos/{owner_repo}/git/trees/{sha}",
+        headers=headers, params={"recursive": "1"}, max_retries=3,
+    )
+    if tree_resp is None or not tree_resp.ok:
+        return [], sha
+    payload = tree_resp.json()
+    if payload.get("truncated"):
+        print(f"⚠️ درخت {owner_repo} ناقص است؛ فایل‌های دریافت‌شده بررسی می‌شوند", file=sys.stderr)
+
+    candidates = []
+    for item in payload.get("tree", []):
+        if item.get("type") != "blob" or item.get("size", 0) > MAX_FILE_SIZE:
+            continue
+        path = item.get("path", "")
+        priority = next((i for i, pattern in enumerate(FILE_PRIORITY) if pattern.search(path)), None)
+        if priority is not None:
+            candidates.append({"path": path, "priority": priority, "size": item.get("size", 0)})
+    candidates.sort(key=lambda x: (x["priority"], -x["size"], x["path"].lower()))
+    return candidates[:max_files], sha
+
+
+def extract_from_repo(session, repo, token, max_files):
+    owner_repo = repo["full_name"]
+    files, sha = list_repo_files(session, repo, token, max_files)
+    links = []
+    if not sha:
+        return links
+    for item in files:
+        path = item["path"]
+        raw_url = f"https://raw.githubusercontent.com/{owner_repo}/{sha}/{quote(path, safe='/')}"
+        resp = request_with_retry(
+            session, raw_url, timeout=20, max_retries=3,
+            headers={"User-Agent": "vless-collector"},
+        )
+        if resp is None or not resp.ok or len(resp.content) > MAX_FILE_SIZE:
+            continue
+        text = resp.content.decode(resp.encoding or "utf-8", errors="replace")
+        for match in VLESS_RE.finditer(text):
+            candidate = clean_link(match.group(0))
+            if candidate:
+                links.append(candidate)
+    return links
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=500)
     ap.add_argument("--max-repos", type=int, default=100)
+    ap.add_argument("--max-files-per-repo", type=int, default=40)
     ap.add_argument("--out", default="data/links.json")
     ap.add_argument("--known", default="data/known_repos.json")
     args = ap.parse_args()
+    if min(args.limit, args.max_repos, args.max_files_per_repo) < 1:
+        ap.error("limit، max-repos و max-files-per-repo باید مثبت باشند")
 
     token = os.environ.get("GH_PAT") or os.environ.get("GITHUB_TOKEN")
     session = requests.Session()
+    session.headers.update({"Accept": "application/vnd.github+json", "User-Agent": "vless-collector"})
+    known = load_known(args.known)
 
-    print("🔍 جستجوی ریپوهای جدید...", file=sys.stderr)
-    new_repos = search_repos(session, token, args.max_repos)
-    print(f"📦 {len(new_repos)} ریپوی جدید پیدا شد", file=sys.stderr)
+    print("🔍 جست‌وجوی مخازن GitHub...", file=sys.stderr)
+    discovered = search_repos(session, token, args.max_repos)
+    repo_map = {r["full_name"]: {"full_name": r["full_name"], "default_branch": r.get("default_branch", "main")} for r in discovered}
 
-    # ادغام با ریپوهای موفق قبلی
-    known = load_known_repos(args.known)
-    repo_map = {r["full_name"]: r for r in new_repos}
-    for name in known:
-        if name not in repo_map:
-            repo_map[name] = {"full_name": name, "default_branch": "main"}
+    # مخازن قبلی حذف نمی‌شوند؛ Branch قبلی استفاده و در صورت نیاز از API بازیابی می‌شود.
+    for name, metadata in known.items():
+        if name in repo_map:
+            continue
+        branch = metadata.get("default_branch") if isinstance(metadata, dict) else None
+        repo_map[name] = {"full_name": name, "default_branch": branch or "main"}
 
-    all_repos = list(repo_map.values())
-    print(f"📚 مجموع {len(all_repos)} ریپو برای بررسی", file=sys.stderr)
-
-    raw_links = []
-    stats = {"repos_checked": 0, "repos_with_links": []}
-
-    for i, repo in enumerate(all_repos, 1):
-        if len(raw_links) >= args.limit * 3:
-            print(f"  ⏸️ رسیدن به سقف خام ({args.limit * 3})، توقف", file=sys.stderr)
+    raw_links, successful_repos = [], {}
+    repos = list(repo_map.values())
+    for index, repo in enumerate(repos, 1):
+        if len(raw_links) >= args.limit * 5:
+            print("⏸️ سقف استخراج خام رسید؛ ادامه متوقف شد", file=sys.stderr)
             break
-        print(f"  [{i}/{len(all_repos)}] {repo['full_name']}", file=sys.stderr)
+        name = repo["full_name"]
+        print(f"[{index}/{len(repos)}] {name}", file=sys.stderr)
+        # برای رکوردهای قدیمی، branch احتمالی main را با metadata واقعی تصحیح کن.
+        if name in known and (not isinstance(known[name], dict) or not known[name].get("default_branch")):
+            metadata = get_repo_metadata(session, name, token)
+            if metadata:
+                repo = metadata
         try:
-            links = extract_from_repo(session, repo, token)
-        except Exception as e:
-            print(f"    ❌ {type(e).__name__}: {e}", file=sys.stderr)
-            links = set()
+            links = extract_from_repo(session, repo, token, args.max_files_per_repo)
+        except Exception as exc:
+            print(f"  ⚠️ {type(exc).__name__}: {exc}", file=sys.stderr)
+            links = []
         if links:
             raw_links.extend(links)
-            stats["repos_with_links"].append(repo["full_name"])
-            print(f"    ✅ {len(links)} لینک (جمع خام: {len(raw_links)})", file=sys.stderr)
-        stats["repos_checked"] += 1
+            previous = known.get(name, {}) if isinstance(known.get(name), dict) else {}
+            successful_repos[name] = {
+                "default_branch": repo.get("default_branch", "main"),
+                "last_seen": datetime.now(timezone.utc).isoformat(),
+                "last_link_count": len(links),
+                "first_seen": previous.get("first_seen", datetime.now(timezone.utc).isoformat()),
+            }
+            print(f"  ✅ {len(links)} لینک", file=sys.stderr)
 
-    unique_links, dup_count = dedup_links(raw_links)
-    print(f"\n🔁 {len(raw_links)} خام → {len(unique_links)} یکتا ({dup_count} تکراری حذف شد)",
-          file=sys.stderr)
-
+    unique, duplicates = dedup_links(raw_links)
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
-    with open(args.out, "w") as f:
-        json.dump(unique_links[:args.limit], f, indent=2, ensure_ascii=False)
-
-    known_out = {name: {"last_seen": datetime.now(timezone.utc).isoformat()}
-                 for name in stats["repos_with_links"]}
     os.makedirs(os.path.dirname(args.known) or ".", exist_ok=True)
-    with open(args.known, "w") as f:
-        json.dump(known_out, f, indent=2)
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(unique[:args.limit], f, indent=2, ensure_ascii=False)
 
-    print(f"\n📊 آمار:", file=sys.stderr)
-    print(f"  ریپوهای بررسی‌شده: {stats['repos_checked']}", file=sys.stderr)
-    print(f"  ریپوهای دارای لینک: {len(stats['repos_with_links'])}", file=sys.stderr)
-    print(f"  لینک‌های یکتا: {len(unique_links)}", file=sys.stderr)
-    print(f"  تکراری حذف‌شده: {dup_count}", file=sys.stderr)
+    # سابقه قبلی حفظ می‌شود و اطلاعات مخازن موفق به‌روزرسانی می‌گردد.
+    merged_known = dict(known)
+    merged_known.update(successful_repos)
+    with open(args.known, "w", encoding="utf-8") as f:
+        json.dump(merged_known, f, indent=2, ensure_ascii=False, sort_keys=True)
+
+    print(f"📊 مخازن بررسی‌شده: {len(repos)} | دارای لینک: {len(successful_repos)}", file=sys.stderr)
+    print(f"لینک خام: {len(raw_links)} | یکتا: {len(unique)} | تکراری حذف‌شده: {duplicates}", file=sys.stderr)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        print(f"خطای collect: {type(exc).__name__}: {exc}", file=sys.stderr)
+        raise SystemExit(1)

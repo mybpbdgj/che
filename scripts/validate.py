@@ -1,11 +1,20 @@
 #!/usr/bin/env python3
-"""مرحله دوم: اعتبارسنجی ساختاری (بدون شبکه)."""
+"""اعتبارسنجی ساختاری لینک‌ها؛ بدون اتصال شبکه."""
 import argparse
 import json
+import os
 import sys
 from collections import Counter
 
-from common import validate_vless, clean_link
+from common import clean_link, dedup_links, validate_vless
+
+
+def load_links(path):
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    if not isinstance(data, list):
+        raise ValueError("ورودی JSON باید آرایه‌ای از لینک‌ها باشد")
+    return data
 
 
 def main():
@@ -15,35 +24,34 @@ def main():
     ap.add_argument("--reject-out", default="data/links_rejected.json")
     args = ap.parse_args()
 
-    with open(args.input) as f:
-        links = json.load(f)
-
+    links = load_links(args.input)
     valid, rejected = [], []
     reasons = Counter()
-
-    for ln in links:
-        cleaned = clean_link(ln)
+    for raw in links:
+        cleaned = clean_link(raw)
         ok, reason = validate_vless(cleaned)
         if ok:
             valid.append(cleaned)
         else:
-            rejected.append({"link": ln, "reason": reason})
+            rejected.append({"link": raw if isinstance(raw, str) else str(raw), "reason": reason})
             reasons[reason] += 1
 
-    with open(args.out, "w") as f:
-        json.dump(valid, f, indent=2, ensure_ascii=False)
-    with open(args.reject_out, "w") as f:
+    unique_valid, duplicate_count = dedup_links(valid)
+    for path in (args.out, args.reject_out):
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(args.out, "w", encoding="utf-8") as f:
+        json.dump(unique_valid, f, indent=2, ensure_ascii=False)
+    with open(args.reject_out, "w", encoding="utf-8") as f:
         json.dump(rejected, f, indent=2, ensure_ascii=False)
 
-    print(f"✅ معتبر: {len(valid)} / {len(links)}", file=sys.stderr)
-    print(f"❌ رد شده: {len(rejected)}", file=sys.stderr)
-    for r, c in reasons.most_common(10):
-        print(f"   {r}: {c}", file=sys.stderr)
-
-    # اگر هیچ لینک معتبری نبود، به‌جای شکست، فایل خالی بنویس
-    if not valid:
-        print("⚠️ هیچ لینک معتبری پیدا نشد. فایل خالی ذخیره شد.", file=sys.stderr)
+    print(f"ورودی: {len(links)} | معتبر یکتا: {len(unique_valid)} | ردشده: {len(rejected)} | تکراری معتبر: {duplicate_count}", file=sys.stderr)
+    for reason, count in reasons.most_common():
+        print(f"  {reason}: {count}", file=sys.stderr)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as exc:
+        print(f"خطای validate: {type(exc).__name__}: {exc}", file=sys.stderr)
+        raise SystemExit(1)
