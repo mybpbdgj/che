@@ -15,45 +15,61 @@
     "last_seen": "2026-12-11T15:16:25.448956+00:00",
     "updated_at": "2026-12-11T14:51:34Z"
   },
+  "Alirewa/V2ray-Configs": {
+    "default_branch": "main",
+    "first_seen": "2026-12-11T22:52:38.901060+00:00",
+    "last_checked": "2026-12-11T22:52:38.901060+00:00",
+    "last_link_count": 874,
+    "last_seen": "2026-12-11T22:52:38.901060+00:00",
+    "updated_at": "2026-12-11T22:39:12Z"
+  },
   "Andrejewild/bypass-whitelist-vpn": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:18:00.008016+00:00",
-    "last_checked": "2026-12-11T05:18:00.008016+00:00",
-    "last_link_count": 38,
-    "last_seen": "2026-12-11T05:18:00.008016+00:00",
-    "updated_at": "2026-12-11T03:50:53Z"
+    "last_checked": "2026-12-11T22:52:36.020751+00:00",
+    "last_link_count": 40,
+    "last_seen": "2026-12-11T22:52:36.020751+00:00",
+    "updated_at": "2026-12-11T22:50:19Z"
   },
   "Andrejewild/happ-v2rayng-configs": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:18:00.922089+00:00",
-    "last_checked": "2026-12-11T05:18:00.922089+00:00",
-    "last_link_count": 38,
-    "last_seen": "2026-12-11T05:18:00.922089+00:00",
-    "updated_at": "2026-12-11T03:50:42Z"
+    "last_checked": "2026-12-11T22:52:36.679847+00:00",
+    "last_link_count": 40,
+    "last_seen": "2026-12-11T22:52:36.679847+00:00",
+    "updated_at": "2026-12-11T22:50:08Z"
+  },
+  "Andrejewild/hiddify-singbox-configs-ru": {
+    "default_branch": "main",
+    "first_seen": "2026-12-11T22:52:35.427874+00:00",
+    "last_checked": "2026-12-11T22:52:35.427874+00:00",
+    "last_link_count": 40,
+    "last_seen": "2026-12-11T22:52:35.427874+00:00",
+    "updated_at": "2026-12-11T22:50:31Z"
   },
   "Andrejewild/megavpn-russia-official": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:18:02.848636+00:00",
-    "last_checked": "2026-12-11T05:18:02.848636+00:00",
-    "last_link_count": 38,
-    "last_seen": "2026-12-11T05:18:02.848636+00:00",
-    "updated_at": "2026-12-11T03:50:15Z"
+    "last_checked": "2026-12-11T22:52:37.924370+00:00",
+    "last_link_count": 40,
+    "last_seen": "2026-12-11T22:52:37.924370+00:00",
+    "updated_at": "2026-12-11T22:49:40Z"
   },
   "Andrejewild/vless-free-keys-russia": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:18:01.898124+00:00",
-    "last_checked": "2026-12-11T05:18:01.898124+00:00",
-    "last_link_count": 38,
-    "last_seen": "2026-12-11T05:18:01.898124+00:00",
-    "updated_at": "2026-12-11T03:50:29Z"
+    "last_checked": "2026-12-11T22:52:37.286365+00:00",
+    "last_link_count": 40,
+    "last_seen": "2026-12-11T22:52:37.286365+00:00",
+    "updated_at": "2026-12-11T22:49:54Z"
   },
   "Andrejewild/youtube-discord-vless-2026": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:17:59.110875+00:00",
-    "last_checked": "2026-12-11T05:17:59.110875+00:00",
-    "last_link_count": 38,
-    "last_seen": "2026-12-11T05:17:59.110875+00:00",
-    "updated_at": "2026-12-11T03:51:17Z"
+    "last_checked": "2026-12-11T22:52:34.715969+00:00",
+    "last_link_count": 40,
+    "last_seen": "2026-12-11T22:52:34.715969+00:00",
+    "updated_at": "2026-12-11T22:50:43Z"
   },
   "Argh94/V2RayAutoConfig": {
     "last_seen": "2026-12-10T08:12:04.220259+00:00"
@@ -273,6 +289,14 @@
     "last_link_count": 0,
     "last_seen": "2026-12-11T05:18:04.783036+00:00",
     "updated_at": "2026-12-11T03:24:08Z"
+  },
+  "morpheusadam/v2ray-config": {
+    "default_branch": "main",
+    "first_seen": "2026-12-11T22:52:41.571261+00:00",
+    "last_checked": "2026-12-11T22:52:41.571261+00:00",
+    "last_link_count": 2526,
+    "last_seen": "2026-12-11T22:52:41.571261+00:00",
+    "updated_at": "2026-12-11T22:34:57Z"
   },
   "oviron/flint": {
     "default_branch": "main",

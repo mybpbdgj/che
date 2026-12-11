@@ -1,312 +1,312 @@
 {
-  "tested": 479,
-  "healthy": 24,
-  "slow": 7,
-  "failed": 448,
-  "healthy_ratio": 0.0501,
-  "successful_ratio": 0.0647,
-  "avg_latency_ms": 724,
-  "slow_avg_latency_ms": 5566,
-  "timestamp": "2026-12-11T15:19:52Z",
+  "tested": 492,
+  "healthy": 39,
+  "slow": 1,
+  "failed": 452,
+  "healthy_ratio": 0.0793,
+  "successful_ratio": 0.0813,
+  "avg_latency_ms": 831,
+  "slow_avg_latency_ms": 3696,
+  "timestamp": "2026-12-11T22:56:46Z",
   "failed_samples": [
     {
-      "link": "vless://0014494c-3294-4800-88cd-7a7d9ff7fb9a@167.233.183.188:443?security=tls&alpn=h2,http/1.1&encryption=none&insecure=0&headerType=none&fp=chrome&spx=/?TELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM&type=tcp&allowInsecure=0&sni=static.108.112.28.2.clients.your-server.de#DE",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://00000000-0000-0001-0000-000000000000@212.41.28.104:443?flow=&type=tcp&headerType=none&security=tls&sni=akzvjfpucditncujua.fcloudservices.site&alpn=http/1.1,h2&fp=chrome#RU",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://00000000-0000-0001-0000-000000000000@212.41.28.104:443?security=tls&alpn=h2,http/1.1&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&sni=akzvjfpucditncujua.fcloudservices.site#RU",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://00000000-0000-0001-0000-000000000000@212.41.28.104:443?security=tls&encryption=none&headerType=none&fp=chrome&type=tcp&sni=akzvjfpucditncujua.fcloudservices.site#RU",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://0014494c-3294-4800-88cd-7a7d9ff7fb9a@167.233.183.188:443?flow=&type=tcp&headerType=none&security=tls&sni=static.108.112.28.2.clients.your-server.de&alpn=http/1.1,h2&fp=chrome#DE",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://0099141e-7d84-483f-9fdc-292d37773a62@grw2.sublinkplas.ir:64361?security=reality&encryption=none&pbk=BY0QfaqwH2Kv1WUU584R7NHcm4Z1Praq5YuYGrJ1BkM&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=play.google.com&sid=8101b9ba16eb77c7#Global",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://00000000-0000-0001-0000-000000000000@136.148.83.70:443?security=tls&encryption=none&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=aszbk-ru-78dc.my-fade.cloud#RU",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://00000000-0000-0001-0000-000000000000@136.148.83.71:443?security=tls&encryption=none&host=wccfu-ru-79dc.my-fade.cloud&headerType=none&type=tcp&sni=wccfu-ru-79dc.my-fade.cloud#RU",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://00000000-0000-0001-0000-000000000000@136.148.83.71:443?security=tls&encryption=none&headerType=none&type=tcp&sni=wccfu-ru-79dc.my-fade.cloud#RU",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://007a5c24-cdbe-4adc-a79f-ca2768fef8bb@edge.aiteamplus.ir:10007?security=none&encryption=none&headerType=http&type=tcp#Global",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://0099141e-7d84-483f-9fdc-292d37773a62@nl3ww.sublinkplas.ir:12190?security=reality&encryption=none&pbk=33hVTwP-1rQYG0F92oXJ-o1zPo4Cc8n2Uml_i9tv6XM&headerType=none&fp=chrome&type=tcp&sni=delivery.mp.microsoft.com&sid=aa74a7a98e86f2ed#Global",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://00dcc4a1-65c3-4ffa-d386-1a014e2bc19e@game.celvixo.ir:2087?path=/&security=none&encryption=none&host=cp.xelzano.ir&type=ws#TR",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://00c93313-37e9-4d96-8ab6-b4294170ef06@tr.subscriptionservice.ir:8443?flow=&type=tcp&headerType=http&host=play.googleapis.com&path=&security=none#TR",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://0173d52e-8e1b-4681-831e-11529677b72f@165.231.177.60:443?mode=auto&security=tls&encryption=none&insecure=0&fp=chrome&type=xhttp&allowInsecure=0&sni=cab-6b07048f.ferrin.uk#EE",
+      "link": "vless://ce8faf30-b1d6-4a53-95a0-8520dc609db3@85.208.69.43:33055?encryption=none&type=xhttp&security=reality&path=%2F&host=yandex.ru&mode=auto&sni=yandex.ru&fp=chrome&pbk=1rvxGeCvBMccFM2LKGJ4SqezdkMxS4ZZagHR1MGdCgo&sid=77#%F0%9F%94%A5%20megavpn%20%28%D0%BC%D0%B5%D0%B3%D0%B0%20%D0%B2%D0%BF%D0%BD%29%20%D0%B2%20%D1%82%D0%B3%20-%3E%20%40vpnsmegabot",
       "status": "failed",
       "reason": "xray_crash",
       "latency_ms": null
     },
     {
-      "link": "vless://00c97b16-a2a2-4ed8-be63-67ca6a6163d4@113.20.5.153:46977?type=tcp&security=reality&sni=www.amazon.com&fp=chrome&pbk=RWTIBtxJhuppZnWJWtQqYNlAIwHGPJt5m52lLdMLBB0&sid=&flow=xtls-rprx-vision#AU",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://00f4ebcf-6bae-4eb2-9064-2a272e4d4875@cdn.melodyshopone2.ir:8080?path=/&security=none&encryption=none&host=cdn.melodyshopone2.ir&type=ws#Global",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://0173d52e-8e1b-4681-831e-11529677b72f@196.198.111.146:443?mode=auto&security=tls&encryption=none&insecure=0&fp=chrome&type=xhttp&allowInsecure=0&sni=cab-6b07048f.ferrin.uk#KZ",
+      "link": "vless://7ea0bf5a-8269-46fa-b09c-3b57540ff398@188.72.112.2:443?encryption=none&type=xhttp&security=tls&sni=scg-yc8.scroogethebest.com&fp=chrome&alpn=h2%2Chttp/1.1&path=/scg-6bfd3e63610a079267df3955574b6568&host=scg-yc8.scroogethebest.com&mode=packet-up&extra=%7B%22xmux%22%3A%7B%22maxConcurrency%22%3A%2216-32%22%2C%22hKeepAlivePeriod%22%3A30%2C%22hMaxRequestTimes%22%3A%22600-900%22%2C%22hMaxReusableSecs%22%3A%221800-3000%22%7D%2C%22uplinkChunkSize%22%3A4096%2C%22uplinkHTTPMethod%22%3A%22GET%22%2C%22scMaxEachPostBytes%22%3A4096%2C%22uplinkDataPlacement%22%3A%22header%22%2C%22scMinPostsIntervalMs%22%3A7%7D#08%20%F0%9F%87%AA%F0%9F%87%BA%2011%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%D0%B3%D0%BB%D1%83%D1%88%D0%B8%D0%BB%D0%BE%D0%BA%20%2310%20%7C%20mega%20vpn%20%40vpnsmegabot",
       "status": "failed",
       "reason": "xray_crash",
       "latency_ms": null
     },
     {
-      "link": "vless://0173d52e-8e1b-4681-831e-11529677b72f@196.198.111.130:443?mode=auto&security=tls&encryption=none&extra={",
+      "link": "vless://cd8c57f3-be88-49bc-ba4a-a21b8068da73@sub-edge-12-1g.xrent.cloud:11451?encryption=none&type=xhttp&security=reality&sni=passport.yandex.ru&pbk=kDEc42JBZxig3BrLD3V1ofs3oJZk15-ANWN-rM0JW10&sid=f28145401b4f633a&fp=chrome&spx=/&path=/&mode=auto#06%20%F0%9F%87%AA%F0%9F%87%BA%2009%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%D0%B3%D0%BB%D1%83%D1%88%D0%B8%D0%BB%D0%BE%D0%BA%20%238%20%7C%20mega%20vpn%20%40vpnsmegabot",
+      "status": "failed",
+      "reason": "xray_crash",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://687393f3-e3fb-4f25-a4d8-325697bf3d5f@rsvnor.jz0ntuaiib.h1cloud.lol:443?alpn=h2%2Chttp%2F1.1&encryption=none&extra=%7B%22scMaxEachPostBytes%22%3A%2032768%2C%20%22scMinPostsIntervalMs%22%3A%2015%2C%20%22uplinkChunkSize%22%3A%204096%2C%20%22uplinkDataKey%22%3A%20%22X-Media-Chunk%22%2C%20%22uplinkDataPlacement%22%3A%20%22header%22%2C%20%22uplinkHTTPMethod%22%3A%20%22GET%22%2C%20%22xmux%22%3A%20%7B%22cMaxLifetimeMs%22%3A%200%2C%20%22cMaxReuseTimes%22%3A%20%2236-96%22%2C%20%22hKeepAlivePeriod%22%3A%2015%2C%20%22hMaxRequestTimes%22%3A%20%22320-640%22%2C%20%22hMaxReusableSecs%22%3A%20%22720-1800%22%2C%20%22maxConcurrency%22%3A%200%2C%20%22maxConnections%22%3A%208%7D%2C%20%22xPaddingBytes%22%3A%20%2296-1040%22%2C%20%22xPaddingHeader%22%3A%20%22X-Media-Token%22%2C%20%22xPaddingKey%22%3A%20%22_t%22%2C%20%22xPaddingMethod%22%3A%20%22tokenish%22%2C%20%22xPaddingObfsMode%22%3A%20true%2C%20%22xPaddingPlacement%22%3A%20%22queryInHeader%22%7D&fp=firefox&host=rsvnor.jz0ntuaiib.h1cloud.lol&mode=packet-up&path=%2Fapi%2Fv1%2Fbs167351%2Fsync%2F&security=tls&sni=rsvnor.jz0ntuaiib.h1cloud.lol&type=xhttp#09%20%F0%9F%87%AA%F0%9F%87%BA%2012%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%D0%B3%D0%BB%D1%83%D1%88%D0%B8%D0%BB%D0%BE%D0%BA%20%2311%20%7C%20mega%20vpn%20%40vpnsmegabot",
+      "status": "failed",
+      "reason": "xray_crash",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://ff3a0317-2453-40ea-9cf1-353732406783@racing.turbo-coffee.cafe:443?encryption=none&type=xhttp&security=tls&sni=racing.turbo-coffee.cafe&fp=firefox&alpn=h2%2Chttp/1.1&path=/__next/static/chunks/app/%28routes%29/racing/page-8a2d5c1e.js/&host=racing.turbo-coffee.cafe&mode=auto&extra=%7B%22xmux%22%3A%7B%22cMaxReuseTimes%22%3A%22200-300%22%2C%22maxConnections%22%3A1%2C%22hKeepAlivePeriod%22%3A60%2C%22hMaxRequestTimes%22%3A%22200-300%22%2C%22hMaxReusableSecs%22%3A%22600-900%22%7D%2C%22noSSEHeader%22%3Afalse%2C%22noGRPCHeader%22%3Afalse%2C%22xPaddingBytes%22%3A%22100-500%22%2C%22scMaxEachPostBytes%22%3A%22393216-786432%22%2C%22scMinPostsIntervalMs%22%3A%2230%22%2C%22scStreamUpServerSecs%22%3A%2220-80%22%7D#10%20%F0%9F%87%AA%F0%9F%87%BA%2013%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%D0%B3%D0%BB%D1%83%D1%88%D0%B8%D0%BB%D0%BE%D0%BA%20%2312%20%7C%20mega%20vpn%20%40vpnsmegabot",
+      "status": "failed",
+      "reason": "xray_crash",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://c34ad6c6-d029-4b76-a055-2c27127af9bc@95.85.229.250:443?encryption=none&type=xhttp&security=reality&sni=ozon.ru&pbk=Xx3r5KsSKa1I8O3avmwMbgXOWj_-MqiqzTO_7BzBxyU&sid=58c5b3ee013bdc8f&fp=chrome&path=/xh&mode=stream-one&extra=%7B%22xPaddingBytes%22%3A%22100-1000%22%2C%22scMaxEachPostBytes%22%3A%221000000%22%2C%22scMinPostsIntervalMs%22%3A%2230-100%22%7D#11%20%F0%9F%87%B5%F0%9F%87%B1%2014%20%E2%80%A2%20%D0%BF%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%231%20%7C%20mega%20vpn%20%40vpnsmegabot",
+      "status": "failed",
+      "reason": "xray_crash",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://04bceda2-98aa-4de4-bdf5-868773e552bb@87.228.101.54:443?encryption=none&extra=%7B%22host%22%3A%22%22%2C%22path%22%3A%22%22%2C%22mode%22%3A%22%22%2C%22headers%22%3Anull%2C%22xPaddingBytes%22%3A%2296-1040%22%2C%22xPaddingObfsMode%22%3Atrue%2C%22xPaddingKey%22%3A%22_t%22%2C%22xPaddingHeader%22%3A%22X-Media-Token%22%2C%22xPaddingPlacement%22%3A%22queryInHeader%22%2C%22xPaddingMethod%22%3A%22tokenish%22%2C%22uplinkHTTPMethod%22%3A%22GET%22%2C%22sessionIDPlacement%22%3A%22cookie%22%2C%22sessionIDKey%22%3A%22stream_auth%22%2C%22sessionIDTable%22%3A%22%22%2C%22sessionIDLength%22%3A%220%22%2C%22seqPlacement%22%3A%22cookie%22%2C%22seqKey%22%3A%22part_index%22%2C%22uplinkDataPlacement%22%3A%22header%22%2C%22uplinkDataKey%22%3A%22X-Media-Data%22%2C%22uplinkChunkSize%22%3A%220%22%2C%22noGRPCHeader%22%3Afalse%2C%22noSSEHeader%22%3Afalse%2C%22scMaxEachPostBytes%22%3A%229000%22%2C%22scMinPostsIntervalMs%22%3A%225%22%2C%22scMaxBufferedPosts%22%3A0%2C%22scStreamUpServerSecs%22%3A%220%22%2C%22serverMaxHeaderBytes%22%3A32768%2C%22xmux%22%3A%7B%22maxConcurrency%22%3A%228-32%22%2C%22maxConnections%22%3A%220%22%2C%22cMaxReuseTimes%22%3A%2236-96%22%2C%22hMaxRequestTimes%22%3A%22320-640%22%2C%22hMaxReusableSecs%22%3A%22720-1800%22%2C%22hKeepAlivePeriod%22%3A0%7D%2C%22downloadSettings%22%3Anull%2C%22extra%22%3Anull%7D&host=public.external.exit51.eclipsecore.is&mode=packet-up&path=%2Fapi%2Fv4%2Fmedia%2Fpromo%2F&security=tls&sni=public.external.exit51.eclipsecore.is&type=xhttp#12%20%F0%9F%87%A9%F0%9F%87%AA%2015%20%E2%80%A2%20%D0%B3%D0%B5%D1%80%D0%BC%D0%B0%D0%BD%D0%B8%D1%8F%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%231%20%7C%20mega%20vpn%20%40vpnsmegabot",
+      "status": "failed",
+      "reason": "xray_crash",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://c3696d6e-a57c-4cee-9ce8-0f1bfa5d223e@185.229.9.177:49094?encryption=none&flow=xtls-rprx-vision&fp=firefox&pbk=Td6o-BHBTNeIugm0r2RjtHgYFkhbRoInB1VxEQtOjyg&security=reality&sid=c95f&sni=cdn102.lowriderclub.fans&type=raw#13%20%F0%9F%87%B3%F0%9F%87%B1%2016%20%E2%80%A2%20%D0%BD%D0%B8%D0%B4%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B4%D1%8B%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%231%20%7C%20mega%20vpn%20%40vpnsmegabot",
+      "status": "failed",
+      "reason": "xray_crash",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://f74514f6-6e00-4952-8e31-b6a619f1900f@178.170.177.61:443?type=xhttp&security=tls&encryption=none&sni=51.baklajann.ru&alpn=h3%2Ch2%2Chttp%2F1.1&path=%2F&host=51.baklajann.ru&mode=auto&extra=%7B%22mode%22%3A&fp=android#14%20%F0%9F%87%B5%F0%9F%87%B1%2017%20%E2%80%A2%20%D0%BF%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%232%20%7C%20mega%20vpn%20%40vpnsmegabot",
+      "status": "failed",
+      "reason": "xray_crash",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://f74514f6-6e00-4952-8e31-b6a619f1900f@178.170.177.238:443?type=xhttp&security=tls&encryption=none&sni=mama542.baklajann.ru&alpn=h3%2Ch2%2Chttp%2F1.1&path=%2F&host=mama542.baklajann.ru&mode=auto&extra=%7B%22mode%22%3A&fp=android#15%20%F0%9F%87%B5%F0%9F%87%B1%2018%20%E2%80%A2%20%D0%BF%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%233%20%7C%20mega%20vpn%20%40vpnsmegabot",
+      "status": "failed",
+      "reason": "xray_crash",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://5904ef63-1e80-411d-b8e0-ee667300121e@195.133.197.234:443?encryption=none&type=grpc&security=reality&sni=5post-gate.x5.ru&pbk=fY9Ie0vJ7G-f3ya74bYESNPjFQVm72D3BNqAtBMqQC0&sid=ec65fd2436a1e5e6&fp=chrome&serviceName=grpc#05%20%F0%9F%87%AA%F0%9F%87%BA%2008%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%D0%B3%D0%BB%D1%83%D1%88%D0%B8%D0%BB%D0%BE%D0%BA%20%237%20%7C%20mega%20vpn%20%40vpnsmegabot",
       "status": "failed",
       "reason": "request_SSLError",
       "latency_ms": null
     },
     {
-      "link": "vless://00f1cd55-049c-492c-b15b-df360d8bcde3@51.75.118.18:20113?path=/vless-ws&security=none&encryption=none&type=ws#FR",
+      "link": "vless://910c68cb-e5ea-4848-8405-51d916ef43df@188.225.33.169:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=contract.starsov.pro&pbk=8rdhihFgU72DVkhH6ROS9j2WyNc_spuiGXrT_YvNJ0M&sid=f51bc11ebd9f2835&fp=edge&spx=/#04%20%F0%9F%87%AA%F0%9F%87%BA%2007%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%D0%B3%D0%BB%D1%83%D1%88%D0%B8%D0%BB%D0%BE%D0%BA%20%236%20%7C%20mega%20vpn%20%40vpnsmegabot",
       "status": "failed",
       "reason": "request_SSLError",
       "latency_ms": null
     },
     {
-      "link": "vless://0173d52e-8e1b-4681-831e-11529677b72f@165.231.193.54:8443?flow=xtls-rprx-vision&security=tls&sni=api-6b04608f.adhil.uk&alpn=h2&fp=chrome#EE",
+      "link": "vless://be03195d-b65a-4e1a-b2b9-a046365b3116@155.212.131.25:443?security=reality&encryption=none&flow=xtls-rprx-vision&pbk=e7l3pSGpDItm7X8B22Cz_9dsJe_3Ari0zfBJa2-syho&fp=firefox&type=tcp&sni=bwjhp.columbpal.ru&sid=5365e0742b59048d#16%20%F0%9F%87%AA%F0%9F%87%BA%2019%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%D0%B3%D0%BB%D1%83%D1%88%D0%B8%D0%BB%D0%BE%D0%BA%20%2313%20%7C%20mega%20vpn%20%40vpnsmegabot",
       "status": "failed",
       "reason": "request_SSLError",
       "latency_ms": null
     },
     {
-      "link": "vless://0173d52e-8e1b-4681-831e-11529677b72f@196.198.111.179:8443?encryption=none&flow=xtls-rprx-vision&fp=chrome&security=tls&sni=api-6b04608f.adhil.uk&type=tcp#KZ",
+      "link": "vless://a9326747-fcd9-466d-b451-9495457edfae@ultrade9.scalenot.com:443?type=tcp&security=reality&sni=storage.yandexcloud.net&fp=firefox&pbk=569wS1NplrATtDNPloCVs9H6kA2W05ab9KNMO7LFIhs&sid=54861d36&encryption=none&flow=xtls-rprx-vision#17%20%F0%9F%87%AC%F0%9F%87%A7%2020%20%E2%80%A2%20%D0%B1%D1%80%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D1%8F%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%231%20%7C%20mega%20vpn%20%40vpnsmegabot",
       "status": "failed",
       "reason": "request_SSLError",
       "latency_ms": null
     },
     {
-      "link": "vless://011d2d7b-621c-4640-ac85-4bbe626d8db0@185.227.137.69:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=www.digiturunc.com&fp=chrome&pbk=D0XU_vaxhJewIPzWLbXIVHfoq68Jcu48HUp9I4r30xU&sid=d211e464747fdf2c#TR",
+      "link": "vless://2fad05d3-9fab-45a0-addc-3fc229673c5e@172.67.158.89:8443?mode=auto&path=%2Fdawdawdqwrrtt&security=tls&encryption=none&extra=%7B%22mode%22%3A%22auto%22%2C%22xPaddingBytes%22%3A%22100-1000%22%7D&insecure=0&host=dl1.rahetejarat.com&fp=chrome&type=xhttp&allowInsecure=0&sni=dl1.rahetejarat.com#@Alirewa-11",
+      "status": "failed",
+      "reason": "xray_crash",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://c60cd62f-8dc5-415f-826b-abb7856027d1@kala.fortresshost.ir:443?mode=auto&path=%2FMeh%3Fdi%3D443&security=tls&alpn=h2&encryption=mlkem768x25519plus.native.0rtt.0Vh97j6xS7KWSt0KJUlPGDqvOnB6YEWo0xWQ3HQgYm4&extra=%7B%22scMaxBufferedPosts%22%3A30%2C%22scMaxEachPostBytes%22%3A%221000000%22%2C%22scStreamUpServerSecs%22%3A%2220-80%22%2C%22xPaddingBytes%22%3A%22100-1000%22%2C%22scMinPostsIntervalMs%22%3A%2230%22%2C%22xmux%22%3A%7B%22maxConcurrency%22%3A%2216-32%22%2C%22maxConnections%22%3A0%2C%22cMaxReuseTimes%22%3A0%2C%22hMaxRequestTimes%22%3A%22600-900%22%2C%22hMaxReusableSecs%22%3A%221800-3000%22%2C%22hKeepAlivePeriod%22%3A0%7D%7D&insecure=0&host=kala.fortresshost.ir&fp=chrome&type=xhttp&allowInsecure=0&sni=kala.fortresshost.ir#@Alirewa-12",
+      "status": "failed",
+      "reason": "xray_crash",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://ca89921a-c01d-4a96-961e-fdeb52ed6513@root.configforvpn.fun:443?path=%2Fcdn&security=tls&encryption=none&alpn=h2,http/1.1&host=root.configforvpn.fun&fp=chrome&type=ws&sni=root.configforvpn.fun#@Alirewa-4",
       "status": "failed",
       "reason": "request_SSLError",
       "latency_ms": null
     },
     {
-      "link": "vless://00144519-7e0d-476b-8d28-435576af9262@167.17.69.171:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.cloudflare.com&fp=chrome&pbk=ALT8hIGeZEhi0sQFbXP_ntBg8Xo-v7i0YCLrqTnBxRk&sid=0990d22f&type=tcp&headerType=none#US",
+      "link": "vless://a9326747-fcd9-466d-b451-9495457edfae@ultrafi3.scalenot.com:443?type=tcp&security=reality&sni=storage.yandexcloud.net&fp=firefox&pbk=569wS1NplrATtDNPloCVs9H6kA2W05ab9KNMO7LFIhs&sid=54861d36&encryption=none&flow=xtls-rprx-vision#18%20%F0%9F%87%BA%F0%9F%87%B8%2021%20%E2%80%A2%20%D1%81%D1%88%D0%B0%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%231%20%7C%20mega%20vpn%20%40vpnsmegabot",
+      "status": "failed",
+      "reason": "request_SSLError",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://84bee5b1-52d9-47c2-8ed4-11ed7fb1737f@wmbajlvbamr7.whitenetwork.cloud:8444?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=passport.yandex.ru&pbk=sEVENfWGiESvjQGk5I4MWGvOFpZHz8abDnh1jzALOA0&sid=1ededde9b458e0b3&fp=firefox#03%20%F0%9F%87%AA%F0%9F%87%BA%2006%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%D0%B3%D0%BB%D1%83%D1%88%D0%B8%D0%BB%D0%BE%D0%BA%20%235%20%7C%20mega%20vpn%20%40vpnsmegabot",
+      "status": "failed",
+      "reason": "request_SSLError",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://2eb8223c-1392-4e4a-ad75-d61a88e1b490@docs.asasin4.ir:30940?security=reality&encryption=none&pbk=pu8u1rdI0UHQfAppyMwbKmKQjTIS0HXmGNUG3UzEdy0&headerType=none&fp=random&spx=%2F&type=tcp&sni=dl.google.com&sid=d9cc6f4a#@Alirewa-15",
+      "status": "failed",
+      "reason": "request_SSLError",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://d4b08cd6-0903-411a-9dac-45dbdf5c9712@57.131.38.163:2053?security=reality&encryption=none&pbk=Ej2H5ucT7qKegYcT8wODdlxa-cLHr7F4hDVUHzAhcnc&headerType=none&fp=chrome&type=tcp&sni=www.apple.com&sid=5b8a942318178e7b#@Alirewa-16",
+      "status": "failed",
+      "reason": "request_SSLError",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://c297349a-02e0-435e-99e9-d6364cba6afd@tr.subscriptionservice.ir:8443?security=none&encryption=mlkem768x25519plus.native.0rtt.i-mCIgozdUXjdnvwa_1h7C1tM-A4lq45e1XfJTCQawk&host=play.googleapis.com&headerType=http&type=tcp#@Alirewa-27",
+      "status": "failed",
+      "reason": "xray_crash",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://00f4ebcf-6bae-4eb2-9064-2a272e4d4875@cdn.melodyshopone2.ir:8080?path=%2F&security=none&encryption=none&host=cdn.melodyshopone2.ir&type=ws#@Alirewa-7",
+      "status": "failed",
+      "reason": "request_SSLError",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://40b7d140-2ae6-4ef5-a1bd-46c430bf89ab@cdn.melodyshopone2.ir:8080?path=%2F&security=none&encryption=none&host=cdn.melodyshopone2.ir&type=ws#@Alirewa-6",
+      "status": "failed",
+      "reason": "request_SSLError",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://e4b4d643-1150-4731-8a81-489c27e0cfe3@87.228.101.33:443?encryption=none&flow=xtls-rprx-vision&type=tcp&security=reality&sni=sel.freshsly.it.com&pbk=6QHGjvs1VqJfOcpkHrs3tLepAJNvTBqBKIZCmq0X1wQ&sid=1fe6ae5fc4d59935&fp=firefox#02%20%F0%9F%87%AA%F0%9F%87%BA%2005%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%D0%B3%D0%BB%D1%83%D1%88%D0%B8%D0%BB%D0%BE%D0%BA%20%234%20%7C%20mega%20vpn%20%40vpnsmegabot",
       "status": "failed",
       "reason": "request_timeout",
-      "latency_ms": 10021
+      "latency_ms": 10034
     },
     {
-      "link": "vless://012c68c0-8f80-4f42-a6c3-1c30b775c2c1@vpn-770e.ch1.wcloud.pw:443?security=reality&encryption=none&pbk=EfgXW2AT1bf72cEjUQKSsmozLernywJjNf0V22ywJ00&headerType=none&fp=chrome&type=tcp&sni=vpn-770e.ch1.wcloud.pw&sid=c7ea1fdea549eb75#CH",
+      "link": "vless://e7e1e726-b30f-477a-a308-3138e62a8d21@VipTun-Conf.korluma.ir:8010?security=&encryption=mlkem768x25519plus.native.0rtt.Qu4km2yZ6QAhjFVVooUz7HaqfY01CIucSDrRPJY4rBw&host=netmeli.korluma.ir&headerType=http&type=tcp#@Alirewa-35",
+      "status": "failed",
+      "reason": "xray_crash",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://05355ffb-a8f3-473b-cb9c-c8401897b03f@199.232.239.239:443?pcs=cd6e838b9bfe31cab8b3d5c858b0d6223fe84ece236c1fdb281be93c302e1e6e&path=%2F%3Fed&security=tls&alpn=h2&encryption=none&insecure=0&host=mpkoe7ypcibr80p102020123.global.ssl.fastly.net&fp=chrome&type=ws&allowInsecure=0&sni=firefox.com#@Alirewa-34",
       "status": "failed",
       "reason": "request_SSLError",
       "latency_ms": null
     },
     {
-      "link": "vless://018a0a24-2004-4a65-9a84-45b90773ba2a@support.zoom.us:80?host=sg2.encryzon.com&path=%2F&security=none&sni=support.zoom.us&type=ws#US",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://018a0a24-2004-4a65-9a84-45b90773ba2a@support.zoom.us:80?host=sg2.encryzon.com&security=none&type=ws#US",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://01a21e01-6098-4c3b-a6fd-1a04d64d0c7f@195.189.97.12:443?mode=gun&security=reality&encryption=none&pbk=SiyX5MHMfE_232cYFpidAhU4eBxaoNphSSnNbVc1xnc&fp=chrome&type=grpc&serviceName=BookCatalog&sni=reg.jarbook.net&sid=085f6d90#NL",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://01a21e01-6098-4c3b-a6fd-1a04d64d0c7f@84.32.186.112:443?security=reality&encryption=none&pbk=naFxXMoZGp3dHSEMiupvt7FsYtnxONkSN90c2JLWl38&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=api37.betust.net&sid=974acf45#NL",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://0058c215-ab1e-400c-a403-b5b2fda7e846@pishdad.org:8080?path=/&security=none&encryption=none&host=tr-cd.sublink-vip2.com&type=ws#IT",
+      "link": "vless://9ecfba25-f382-41c2-ac80-429f8689da9a@185.126.7.182:12486?security=&encryption=none&headerType=&type=tcp#@Alirewa-3",
       "status": "failed",
       "reason": "request_timeout",
-      "latency_ms": 10017
+      "latency_ms": 10007
     },
     {
-      "link": "vless://01ce1507-0197-4261-9b91-1baab455dd7f@b---u----l.cd2-ger1.ir:2087?encryption=none&security=none&type=tcp&headerType=http&host=/#Global",
+      "link": "vless://2415cbdc-e5fc-453e-91ad-0e2e532afb7c@de4.niekotin.de:80?path=/vless&security=none&encryption=none&host=de4.niekotin.de&type=ws#@Alirewa-30",
       "status": "failed",
       "reason": "request_SSLError",
       "latency_ms": null
     },
     {
-      "link": "vless://01a21e01-6098-4c3b-a6fd-1a04d64d0c7f@cdn6.goonars.com:443?security=reality&encryption=none&pbk=VWDBW2RS3o-oFBrSNdpncoaVVU8KixbPNHoj4-Wy7lM&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=cdn6.goonars.com&sid=04a69fc6#NL",
+      "link": "vless://31f185b6-e591-413b-ba72-88083a87feb2@shortbig.ir:2087?path=%2Fhokm&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=a4.ladankashani.ir&type=ws&allowInsecure=0&sni=a4.ladankashani.ir#@Alirewa-33",
       "status": "failed",
       "reason": "request_SSLError",
       "latency_ms": null
     },
     {
-      "link": "vless://01af98a1-d636-45ef-91f7-379392b89d82@178.239.149.138:2070?security=tls&sni=tun2.plasmoon.ir&alpn=http%2F1.1&fp=firefox#IR",
+      "link": "vless://16571fd5-5c8a-44ae-99fa-a354565e500b@ggggoods.brand-netprime.com:2087?path=%2Fws-tls&security=tls&alpn=http%2F1.1&encryption=none&insecure=0&host=b5.dl-netprime.com&fp=chrome&type=ws&allowInsecure=0&sni=b5.dl-netprime.com#@Alirewa-39",
       "status": "failed",
       "reason": "request_SSLError",
       "latency_ms": null
     },
     {
-      "link": "vless://01dd189b-2058-4570-b8fe-04c555057651@oral.angelmh.cv:443?security=tls&alpn=h2,http/1.1&encryption=none&insecure=0&headerType=none&type=tcp&allowInsecure=0&flow=xtls-rprx-vision#Global",
+      "link": "vless://79f3da36-cf1b-47a8-d60a-2e124cbb1739@199.232.239.239:443?pcs=cd6e838b9bfe31cab8b3d5c858b0d6223fe84ece236c1fdb281be93c302e1e6e&path=%2F%40CloudVPNchannel%2F%40CloudVPNchannel%2F%40CloudVPNchannel%2F%40CloudVPNchannel%2F%40CloudVPNchannel%2F%40CloudVPNchannel%3Fed&security=tls&alpn=h2&encryption=none&insecure=0&host=mpkoe7ypcibr80p102020123.global.ssl.fastly.net&fp=chrome&type=ws&allowInsecure=0&sni=firefox.com#@Alirewa-38",
       "status": "failed",
       "reason": "request_SSLError",
       "latency_ms": null
     },
     {
-      "link": "vless://01af98a1-d636-45ef-91f7-379392b89d82@ser4.plasmoon.ir:2070?security=tls&alpn=http%2F1.1&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&sni=tun2.plasmoon.ir#IR",
+      "link": "vless://70f5d3b8-7d31-4d7d-9467-e43752d66fca@sub.shadowsokstes.WoRkErs.DeV:2096?path=vless-ws%2F%3Fed%3D2048&security=tls&encryption=none&alpn=h2,http/1.1&host=sub.shadowsokstes.WoRkErs.DeV&fp=randomized&type=ws&sni=sub.shadowsokstes.WoRkErs.DeV#@Alirewa-42",
       "status": "failed",
       "reason": "request_SSLError",
       "latency_ms": null
     },
     {
-      "link": "vless://01f93877-3307-4e73-ba4c-592d4489a9ea@inexall.cloudvipgamefall.ir:8080?security=tls&encryption=none&insecure=0&headerType=http&fp=chrome&type=tcp&allowInsecure=0&sni=newnexip1.nexvpnfun.com#IR",
+      "link": "vless://6c688f63-fad4-45d8-a6a1-1e978ed26b8b@static.86.39.13.49.clients.your-server.de:443?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&insecure=0&host=%2F%3FTelegram---V2ray_confiig&headerType=none&fp=chrome&type=tcp&allowInsecure=0&flow=xtls-rprx-vision&sni=static.75.209.109.65.clients.your-server.de#@Alirewa-36",
       "status": "failed",
       "reason": "request_SSLError",
       "latency_ms": null
     },
     {
-      "link": "vless://02232470-5937-4c7c-afc9-b028fd4f5f2d@rial-ge1.torshikhoone.ir:443?security=reality&encryption=none&pbk=eCt1lJtFXHID16IAEA4nw3xFcMejrnauZqIE_Jf5qEw&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=tgju.org&sid=b1c9c3d3cc3b662b#DE",
+      "link": "vless://57beeeb0-03fc-4fc9-94da-7604488a7134@funagfrdfs.alixxplay.com:54528?security=reality&encryption=none&pbk=7GvJVbR6BRhtrc8-rcZvB8qTFUF1LPeM_MmoZ04mBxo&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=www.apple.com&sid=54cca3c1c1c7#@Alirewa-37",
       "status": "failed",
       "reason": "request_SSLError",
       "latency_ms": null
     },
     {
-      "link": "vless://02232470-5937-4c7c-afc9-b028fd4f5f2d@rial-ge5.torshikhoone.ir:443?security=reality&encryption=none&pbk=eCt1lJtFXHID16IAEA4nw3xFcMejrnauZqIE_Jf5qEw&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=tgju.org&sid=b1c9c3d3cc3b662b#DE",
+      "link": "vless://f9a9aa1f-75fb-4490-9155-85567af7a0ff@199.232.78.160:443?pcs=CD6E838B9BFE31CAB8B3D5C858B0D6223FE84ECE236C1FDB281BE93C302E1E6E&path=%2F%3FTelegram---DailyConfigs---DailyConfigs---DailyConfigs---DailyConfigs&security=tls&encryption=none&insecure=0&host=copy_az_channel_NUFiLTER_10i.global.ssl.fastly.net.&type=ws&allowInsecure=0&sni=firefox.com#@Alirewa-40",
       "status": "failed",
       "reason": "request_SSLError",
       "latency_ms": null
     },
     {
-      "link": "vless://02232470-5937-4c7c-afc9-b028fd4f5f2d@rial-ge4.torshikhoone.ir:443?security=reality&encryption=none&pbk=eCt1lJtFXHID16IAEA4nw3xFcMejrnauZqIE_Jf5qEw&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=tgju.org&sid=b1c9c3d3cc3b662b#DE",
+      "link": "vless://1c3b5f09-d3f4-44cc-adfc-5d74a71d33f2@91.107.240.177:443?security=none&encryption=none&headerType=none&type=tcp#@Alirewa-44",
       "status": "failed",
       "reason": "request_SSLError",
       "latency_ms": null
     },
     {
-      "link": "vless://02232470-5937-4c7c-afc9-b028fd4f5f2d@rial-ge2.torshikhoone.ir:443?security=reality&encryption=none&pbk=eCt1lJtFXHID16IAEA4nw3xFcMejrnauZqIE_Jf5qEw&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=tgju.org&sid=b1c9c3d3cc3b662b#DE",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://02731ff6-d5e4-4436-9fbd-26950cfb5069@yoshidoshi.shadoww345.ir:8080?path=/&security=tls&alpn=h3,h2,http/1.1&encryption=mlkem768x25519plus.native.0rtt.0NEX6XUOv3PvdnT0cEd8yW7387LRimKruxjaPDqCgTE&insecure=0&host=nahazoki.shadoww345.ir&fp=chrome&type=ws&allowInsecure=0&sni=nahazoki.shadoww345.ir#Global",
-      "status": "failed",
-      "reason": "xray_crash",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://0261c8f9-413a-455b-942b-3713c6b0084a@172.66.40.99:443?path=%2F%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%40V2RAYFAST_7%3Fed%3D2048&security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&host=www.dollardoon.com&fp=chrome&type=ws&sni=www.dollardoon.com#US",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://02760a90-7bd9-428f-8232-e2f470a776e5@83.141.79.213:443?mode=packet-up&path=/xmpp-websocket/&security=reality&encryption=none&pbk=mTQ8wOdfbwu2HaCzdKs2gKjFo1OE8o8vaturCrOpI1c&host=jitsi.cfdatasync.ru&fp=chrome&type=xhttp&sni=jitsi.cfdatasync.ru&sid=84049cca0dcba66b#RU",
-      "status": "failed",
-      "reason": "xray_crash",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://027db9ca-d060-4148-9a36-33e1c0bf5267@212.87.222.53:443?mode=auto&path=/45038d4f0df1&security=reality&encryption=none&pbk=DoDHQ6sgv2-RjNBmxHH5igEP_z6eydjivGb1OxU1oUU&type=xhttp&sni=a54ef1x.fi19.h1clayd.shop&sid=0b8d439fb85cc389#FI",
-      "status": "failed",
-      "reason": "xray_crash",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://0280c276-641b-49af-b699-4931c30ac137@104.18.138.67:443?mode=auto&path=/api&security=tls&alpn=h2&encryption=none&insecure=0&host=norway.xn--nlqaa425dbaab446bbabd698meae.online&fp=chrome&type=xhttp&allowInsecure=0&sni=norway.xn--nlqaa425dbaab446bbabd698meae.online.#US",
-      "status": "failed",
-      "reason": "xray_crash",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://02232470-5937-4c7c-afc9-b028fd4f5f2d@rial-ge6.torshikhoone.ir:443?security=reality&encryption=none&pbk=eCt1lJtFXHID16IAEA4nw3xFcMejrnauZqIE_Jf5qEw&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=tgju.org&sid=b1c9c3d3cc3b662b#DE",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://02c32b58-41b9-4447-87ac-de89d4bffcae@209.250.246.161:8443?security=tls&encryption=none&insecure=0&host=6p4adv6x.easyiran.org&fp=chrome&type=ws&allowInsecure=0&sni=6p4adv6x.easyiran.org#NL",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://02232470-5937-4c7c-afc9-b028fd4f5f2d@rial-gee3.torshikhoone.ir:443?security=reality&encryption=none&pbk=eCt1lJtFXHID16IAEA4nw3xFcMejrnauZqIE_Jf5qEw&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=tgju.org&sid=b1c9c3d3cc3b662b#DE",
-      "status": "failed",
-      "reason": "request_SSLError",
-      "latency_ms": null
-    },
-    {
-      "link": "vless://01ada9fb-fa2f-45da-a0d0-bce80cdf433b@207.56.137.51:443?security=reality&encryption=none&pbk=WNifT0qNHWrUsvC6cuvej0rzZe6qPijopbmJyRADOF0&host=JOIN_BEDE_TELEGRAM@leviconfigs&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=www.cloudflare.com&sid=f713561d#US",
+      "link": "vless://75985152-e16e-4a48-87ff-35c2615e0ab5@147.45.46.157:8443?security=reality&encryption=none&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=apple.com#@Alirewa-13",
       "status": "failed",
       "reason": "request_timeout",
-      "latency_ms": 10014
+      "latency_ms": 10010
     },
     {
-      "link": "vless://02232470-5937-4c7c-afc9-b028fd4f5f2d@static.9.212.245.188.clients.your-server.de:443?security=tls&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&sni=static.9.212.245.188.clients.your-server.de#DE",
+      "link": "vless://d4353076-3ec7-47dc-88b0-f21eb59fbfb8@193.160.140.159:8443?security=reality&encryption=none&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=apple.com#@Alirewa-14",
+      "status": "failed",
+      "reason": "request_timeout",
+      "latency_ms": 10019
+    },
+    {
+      "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@51.158.206.86:23576?security=reality&encryption=none&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&host=%2F%3FTelegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET&headerType=none&type=tcp&flow=xtls-rprx-vision&sni=fuck.rkn&sid=01#@Alirewa-41",
       "status": "failed",
       "reason": "request_SSLError",
       "latency_ms": null
     },
     {
-      "link": "vless://02fcc1a4-ee90-4970-8bbb-4ffaa8109d24@195.123.213.28:443?encryption=none&flow=xtls-rprx-vision&fp=chrome&pbk=NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo&security=reality&sid=5c256336e3b673fa&sni=www.cloudflare.com&type=raw#LV",
+      "link": "vless://6e34f2c5-6c71-4010-c292-10d05ef4a9a2@188.114.97.143:443?path=%2F%3Fed%3D2048&security=tls&encryption=none&host=current.ircp.online&type=ws&sni=current.ircp.online#@Alirewa-53",
+      "status": "failed",
+      "reason": "request_SSLError",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://ffffffff-17ad-45e7-aaa1-f2baaa08e930@141.101.113.89:443?path=%2F%3Fed%3D2048&security=tls&encryption=none&host=watashi.free.hkpublic.moh539.link&type=ws&sni=watashi.free.hkpublic.moh539.link#@Alirewa-54",
+      "status": "failed",
+      "reason": "request_SSLError",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://0dd1347e-e342-456c-b802-779b859cca42@104.31.16.32:443?path=%2Fmhdshws&security=tls&encryption=none&host=loolu.tech&type=ws&sni=loolu.tech#@Alirewa-43",
+      "status": "failed",
+      "reason": "request_SSLError",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://2a269c03-fd20-46e2-8464-60b10a244801@104.20.2.1:80?path=%2Fdl%2Findex.php&security=none&encryption=none&host=RFDJCK.%D8%B3%DB%8C%D8%B3%DB%8C.wOrLd&type=ws#@Alirewa-45",
+      "status": "failed",
+      "reason": "request_SSLError",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://376b9861-2fc6-4647-959c-18185cd9c95a@104.31.16.36:443?path=%2Ffflsws&security=tls&encryption=none&host=lmn39.sbs&type=ws&sni=lmn39.sbs#@Alirewa-46",
+      "status": "failed",
+      "reason": "request_SSLError",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://47cb67c7-00ec-49b5-cd2b-a3edbcfcae2c@172.233.57.233:54538?security=none&encryption=none&host=fast.com&headerType=http&type=tcp#@Alirewa-50",
+      "status": "failed",
+      "reason": "request_SSLError",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://4de73a98-0f31-4d2c-b845-fcb7a2bbe9bb@134.209.205.173:4000?mode=auto&path=%2F&security=reality&encryption=none&pbk=WvWpvjm0ynTr6YCICH5TmTEKicAq0JNGEZDWZvApgRM&fp=chrome&spx=%2F&type=xhttp&sni=zula.ir&sid=d9ed58fe#@Alirewa-67",
       "status": "failed",
       "reason": "xray_crash",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://c5baa583-b86e-4cff-9ae7-2e69bd99811e@all.v-2rayngvpn.cfd:2083?security=tls&encryption=none&headerType=none&type=tcp&sni=Loop.v2rayvpn2.sbs#@Alirewa-51",
+      "status": "failed",
+      "reason": "request_SSLError",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://da0c4b49-5565-4ff0-9848-1bb602fad0dd@168.119.184.138:57149?security=none&encryption=none&headerType=none&type=tcp#@Alirewa-52",
+      "status": "failed",
+      "reason": "request_SSLError",
+      "latency_ms": null
+    },
+    {
+      "link": "vless://53fa8faf-ba4b-4322-9c69-a3e5b1555049@172.67.204.84:443?path=%2FTelegram8%2F%3Fed%3D2560&security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&host=ipsycho.suex12.ir&fp=randomized&type=ws&sni=ipsychO.SUEx12.Ir#@Alirewa-71",
+      "status": "failed",
+      "reason": "request_SSLError",
       "latency_ms": null
     }
   ]
