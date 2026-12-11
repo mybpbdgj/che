@@ -1,9 +1,19 @@
 {
+  "0xRadikal/Free-Telegram-Proxy": {
+    "default_branch": "main",
+    "first_seen": "2026-12-11T15:16:06.918222+00:00",
+    "last_checked": "2026-12-11T15:16:06.918222+00:00",
+    "last_link_count": 0,
+    "last_seen": "2026-12-11T15:16:06.918222+00:00",
+    "updated_at": "2026-12-11T15:13:19Z"
+  },
   "0xRadikal/Free-v2ray-Configs": {
     "default_branch": "main",
     "first_seen": "2026-12-10T10:32:38.858664+00:00",
-    "last_link_count": 8604,
-    "last_seen": "2026-12-10T10:44:37.366516+00:00"
+    "last_checked": "2026-12-11T15:16:25.448956+00:00",
+    "last_link_count": 8462,
+    "last_seen": "2026-12-11T15:16:25.448956+00:00",
+    "updated_at": "2026-12-11T14:51:34Z"
   },
   "Andrejewild/bypass-whitelist-vpn": {
     "default_branch": "main",
@@ -123,10 +133,10 @@
   "MHSanaei/3x-ui": {
     "default_branch": "main",
     "first_seen": "2026-12-10T10:32:31.904791+00:00",
-    "last_checked": "2026-12-11T05:17:35.444321+00:00",
+    "last_checked": "2026-12-11T15:16:13.820562+00:00",
     "last_link_count": 26,
-    "last_seen": "2026-12-11T05:17:35.444321+00:00",
-    "updated_at": "2026-12-11T05:16:25Z"
+    "last_seen": "2026-12-11T15:16:13.820562+00:00",
+    "updated_at": "2026-12-11T14:55:59Z"
   },
   "MahanKenway/Freedom-V2Ray": {
     "default_branch": "main",
@@ -143,6 +153,14 @@
     "last_link_count": 2,
     "last_seen": "2026-12-11T05:17:42.234525+00:00",
     "updated_at": "2026-12-11T05:15:15Z"
+  },
+  "OliverWalker1122/Cabin": {
+    "default_branch": "main",
+    "first_seen": "2026-12-11T15:16:16.913855+00:00",
+    "last_checked": "2026-12-11T15:16:16.913855+00:00",
+    "last_link_count": 0,
+    "last_seen": "2026-12-11T15:16:16.913855+00:00",
+    "updated_at": "2026-12-11T14:53:54Z"
   },
   "OpenNetCN/clash": {
     "default_branch": "main",
@@ -296,6 +314,14 @@
     "last_seen": "2026-12-10T15:53:21.539137+00:00",
     "updated_at": "2026-12-10T15:50:16Z"
   },
+  "tulkun001/Sing-Box-Pro": {
+    "default_branch": "main",
+    "first_seen": "2026-12-11T15:16:07.533650+00:00",
+    "last_checked": "2026-12-11T15:16:07.533650+00:00",
+    "last_link_count": 0,
+    "last_seen": "2026-12-11T15:16:07.533650+00:00",
+    "updated_at": "2026-12-11T15:07:12Z"
+  },
   "v2macapp/v2mac": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:17:58.182337+00:00",
@@ -315,9 +341,9 @@
   "zhuhaiuk/free-nodes": {
     "default_branch": "main",
     "first_seen": "2026-12-10T10:52:19.346426+00:00",
-    "last_checked": "2026-12-10T10:52:19.346426+00:00",
+    "last_checked": "2026-12-11T15:16:01.245641+00:00",
     "last_link_count": 0,
-    "last_seen": "2026-12-10T10:52:19.346426+00:00",
-    "updated_at": "2026-12-10T10:48:06Z"
+    "last_seen": "2026-12-11T15:16:01.245641+00:00",
+    "updated_at": "2026-12-11T15:14:59Z"
   }
 }
