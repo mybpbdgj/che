@@ -3,7 +3,7 @@ name: VLESS Auto Collector
 on:
   schedule:
     # هر سه ساعت؛ زمان‌بندی GitHub Actions بر مبنای UTC است.
-    - cron: "0 */3 * * *"
+    - cron: "7 */3 * * *"
   workflow_dispatch:
 
 permissions:
