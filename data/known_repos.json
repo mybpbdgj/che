@@ -77,10 +77,10 @@
   "Au1rxx/free-vpn-subscriptions": {
     "default_branch": "main",
     "first_seen": "2026-12-10T10:52:31.687081+00:00",
-    "last_checked": "2026-12-10T15:53:54.362580+00:00",
+    "last_checked": "2026-12-12T19:46:12.532412+00:00",
     "last_link_count": 2,
-    "last_seen": "2026-12-10T15:53:54.362580+00:00",
-    "updated_at": "2026-12-10T15:10:35Z"
+    "last_seen": "2026-12-12T19:46:12.532412+00:00",
+    "updated_at": "2026-12-12T19:37:22Z"
   },
   "Axieyun/clash-switch": {
     "default_branch": "main",
@@ -289,6 +289,14 @@
     "last_link_count": 0,
     "last_seen": "2026-12-11T05:18:04.783036+00:00",
     "updated_at": "2026-12-11T03:24:08Z"
+  },
+  "mirrorrepomagic/free-v2ray-public-list": {
+    "default_branch": "main",
+    "first_seen": "2026-12-12T19:46:19.368654+00:00",
+    "last_checked": "2026-12-12T19:46:19.368654+00:00",
+    "last_link_count": 16301,
+    "last_seen": "2026-12-12T19:46:19.368654+00:00",
+    "updated_at": "2026-12-12T19:37:13Z"
   },
   "morpheusadam/v2ray-config": {
     "default_branch": "main",

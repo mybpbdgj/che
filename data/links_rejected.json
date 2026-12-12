@@ -1,34 +1,14 @@
 [
   {
-    "link": "vless://awlix_ir@87.58.159.20:443?encryption=mlkem768x25519plus.native.0rtt.CCIZgZeeCX8na60UXi9II-iduj3OFxtj-fuh_4AWiUU&security=none&type=tcp#@Alirewa-1",
-    "reason": "invalid_uuid"
+    "link": "vless://5c09e56b-f97f-4360-8f01-eb4d39202095@185.155.55.2:8443?security=reality&amp;encryption=none&amp;pbk=ApMfbcEyBOve6DxXoBNVu3bCCzQ7XCEYB4ummsDtTBE&amp;headerType=none&amp;fp=firefox&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=ee-nf.reddotcorp.org&amp;sid=661766b2bcef440a#",
+    "reason": "reality_without_pbk"
   },
   {
-    "link": "vless://CONFIG-WANCLOUDFA@49.12.64.220:443?security=none&encryption=none&headerType=none&type=tcp#@Alirewa-55",
-    "reason": "invalid_uuid"
+    "link": "vless://5d843631-b0ee-4620-924d-edf15ef07345@136.234.36.211:443?security=reality&amp;encryption=none&amp;pbk=_qSbW4JL4Ffqvj25vX-6a2ul9Qlj6PBdlF0ghsf_0RQ&amp;headerType=none&amp;fp=firefox&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=pawuk.belka.tv&amp;sid=a9dc98a7dc87a7dc#",
+    "reason": "reality_without_pbk"
   },
   {
-    "link": "vless://1584806e-f63d-4f9b-a0b3-abe64b35a09c@vpn_proxy_channel_vpn_proxy_channel.hohod.ir:443?security=reality&encryption=none&pbk=GpgfsA-U8Y8M3LRcTfsaBViDtp2VlN5riSLLZ2kxEiQ&headerType=none&fp=chrome&type=tcp&sid=974a74bf#@Alirewa-151",
-    "reason": "reality_without_sni"
-  },
-  {
-    "link": "vless://9FuseVPN----------ProxyPJ@pj.bestirstorei.top:62000?mode=gun&security=reality&encryption=none&pbk=BiugAGWpcH4kTwIsUDeRh83FPxapxYfLuh4Gpi1Qb3s&fp=chrome&spx=%2F&type=grpc&serviceName=32135vless&sni=journalofbigdata.springeropen.com&sid=116440bf#@Alirewa-159",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://bc659d88-a1e0-4c65-a49a-7b51b26a7a7f@31.77.227.10:52006?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&flow=xtls-rprx-vision-udp443&sni=fr.setlisting.ru#@Alirewa-269",
-    "reason": "unsupported_flow"
-  },
-  {
-    "link": "vless://f8681dba-d368-4bab-a3c2-a8dc712ba368@142.91.106.31:43000?security=reality&encryption=none&pbk=onJvbzSx_vZUyycafvPuhsiSQsr9tw4zotyVMSWCvm4&headerType=none&fp=chrome&spx=%2F&type=tcp&flow=xtls-rprx-vision&sid=8d66106f#@Alirewa-271",
-    "reason": "reality_without_sni"
-  },
-  {
-    "link": "vless://StableInternet@de.pub.accuratenetworkchecker.ir:2053?mode=gun&security=tls&encryption=none&insecure=0&fp=chrome&type=grpc&serviceName=StableInternet&allowInsecure=0&sni=grc.accuratenetworkchecker.ir#@Alirewa-303",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://a52b7abc-126c-4eb0-8978-2e1e93362ba0@logout.spacecdn.ir:1926?path=%2Fuser&security=tls&encryption=mlkem768x25519plus.native.0rtt.rfdeGUDyczHSG0ad2TVH3js_RSHVJrdZl4S5aw8NpUY&insecure=0&host=login.zanjanphone.ir&fp=chrome&type=ws&allowInsecure=0&flow=xtls-rprx-vision&sni=login.zanjanphone.ir#@Alirewa-552",
-    "reason": "flow_network_mismatch"
+    "link": "vless://5e3f974b-06fc-4555-907a-6681391b7c17@186.246.19.79:40443?encryption=none&flow=xtls-rprx-vision&fp=&pbk=oc9uweln_cqyaJnlRMnhhhKrGNP7RrYOsuYtaIOIQDE&security=reality&sid=2bc0&sni=deepl.com&type=tcp%23%E2%9B%91%EF%B8%8F98@oneclickvpnkeys#",
+    "reason": "unsupported_network:tcp#⛑️98@oneclickvpnkeys"
   }
 ]
