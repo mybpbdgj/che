@@ -202,6 +202,14 @@
     "last_seen": "2026-12-13T04:20:36.732053+00:00",
     "updated_at": "2026-12-13T04:05:44Z"
   },
+  "SysAdminDoc/HushFacebook": {
+    "default_branch": "main",
+    "first_seen": "2026-12-13T21:20:01.413337+00:00",
+    "last_checked": "2026-12-13T21:20:01.413337+00:00",
+    "last_link_count": 0,
+    "last_seen": "2026-12-13T21:20:01.413337+00:00",
+    "updated_at": "2026-12-13T20:55:35Z"
+  },
   "awesome-vpn/awesome-vpn": {
     "default_branch": "master",
     "first_seen": "2026-12-10T10:52:43.030614+00:00",
@@ -213,10 +221,10 @@
   "barry-far/V2ray-Config": {
     "default_branch": "main",
     "first_seen": "2026-12-10T15:54:28.213357+00:00",
-    "last_checked": "2026-12-13T04:20:53.052411+00:00",
-    "last_link_count": 11194,
-    "last_seen": "2026-12-13T04:20:53.052411+00:00",
-    "updated_at": "2026-12-13T03:38:18Z"
+    "last_checked": "2026-12-13T21:20:04.865490+00:00",
+    "last_link_count": 11190,
+    "last_seen": "2026-12-13T21:20:04.865490+00:00",
+    "updated_at": "2026-12-13T20:48:37Z"
   },
   "cbusifabcap/daily_free_vpn": {
     "default_branch": "main",

@@ -1,9 +1,5 @@
 [
   {
-    "link": "vless://30980fc4-8789-42df-80d1-0c8e5cd26881@edge.example:443?security=reality&amp;type=xhttp&amp;sni=cdn.example&amp;pbk=ignored#Reality",
-    "reason": "reality_without_pbk"
-  },
-  {
     "link": "vless://--DIGiV2RAY---@185.146.173.59:80?path=/Digiv2ray-&security=none&encryption=none&host=digi--v2raycncfs.RadioTeHran.oRG.&type=ws#MTN",
     "reason": "invalid_uuid"
   },
