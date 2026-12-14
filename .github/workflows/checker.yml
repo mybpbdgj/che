@@ -40,7 +40,7 @@ jobs:
 
       - name: Download Xray
         env:
-          XRAY_VERSION: "v26.12.15"
+          XRAY_VERSION: "v26.11.9"
         run: |
           set -euo pipefail
           mkdir -p xray
