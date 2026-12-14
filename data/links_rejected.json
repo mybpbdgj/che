@@ -1,5 +1,37 @@
 [
   {
+    "link": "vless://id@example.test:443",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://uuid@a.com:443#one\\ntrojan://pw@b.com:8443#two\\n",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://uuid@example.com:443",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://stale@example.com:443",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://fresh@example.com:443",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://uuid@host:443?security=none#x",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://user@host:443",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://auto:33333333-3333-3333-3333-333333333333@v.example.com:443?remarks=PlainAuto&tls=1&peer=v.example.com&xtls=2",
+    "reason": "invalid_uuid"
+  },
+  {
     "link": "vless://--DIGiV2RAY---@185.146.173.59:80?path=/Digiv2ray-&security=none&encryption=none&host=digi--v2raycncfs.RadioTeHran.oRG.&type=ws#MTN",
     "reason": "invalid_uuid"
   },
