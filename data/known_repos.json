@@ -50,50 +50,50 @@
   "Andrejewild/bypass-whitelist-vpn": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:18:00.008016+00:00",
-    "last_checked": "2026-12-16T16:44:32.252344+00:00",
-    "last_link_count": 32,
-    "last_seen": "2026-12-16T16:44:32.252344+00:00",
-    "updated_at": "2026-12-16T15:54:45Z"
+    "last_checked": "2026-12-16T23:46:21.429888+00:00",
+    "last_link_count": 38,
+    "last_seen": "2026-12-16T23:46:21.429888+00:00",
+    "updated_at": "2026-12-16T23:36:39Z"
   },
   "Andrejewild/happ-v2rayng-configs": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:18:00.922089+00:00",
-    "last_checked": "2026-12-16T16:44:33.293415+00:00",
-    "last_link_count": 32,
-    "last_seen": "2026-12-16T16:44:33.293415+00:00",
-    "updated_at": "2026-12-16T15:54:31Z"
+    "last_checked": "2026-12-16T23:46:22.077963+00:00",
+    "last_link_count": 38,
+    "last_seen": "2026-12-16T23:46:22.077963+00:00",
+    "updated_at": "2026-12-16T23:36:27Z"
   },
   "Andrejewild/hiddify-singbox-configs-ru": {
     "default_branch": "main",
     "first_seen": "2026-12-11T22:52:35.427874+00:00",
-    "last_checked": "2026-12-14T09:46:22.887785+00:00",
+    "last_checked": "2026-12-16T23:46:20.778763+00:00",
     "last_link_count": 38,
-    "last_seen": "2026-12-14T09:46:22.887785+00:00",
-    "updated_at": "2026-12-14T09:26:53Z"
+    "last_seen": "2026-12-16T23:46:20.778763+00:00",
+    "updated_at": "2026-12-16T23:36:50Z"
   },
   "Andrejewild/megavpn-russia-official": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:18:02.848636+00:00",
-    "last_checked": "2026-12-16T16:44:35.513796+00:00",
-    "last_link_count": 32,
-    "last_seen": "2026-12-16T16:44:35.513796+00:00",
-    "updated_at": "2026-12-16T15:54:02Z"
+    "last_checked": "2026-12-16T23:46:23.318312+00:00",
+    "last_link_count": 38,
+    "last_seen": "2026-12-16T23:46:23.318312+00:00",
+    "updated_at": "2026-12-16T23:36:02Z"
   },
   "Andrejewild/vless-free-keys-russia": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:18:01.898124+00:00",
-    "last_checked": "2026-12-16T16:44:34.185019+00:00",
-    "last_link_count": 32,
-    "last_seen": "2026-12-16T16:44:34.185019+00:00",
-    "updated_at": "2026-12-16T15:54:18Z"
+    "last_checked": "2026-12-16T23:46:22.675268+00:00",
+    "last_link_count": 38,
+    "last_seen": "2026-12-16T23:46:22.675268+00:00",
+    "updated_at": "2026-12-16T23:36:16Z"
   },
   "Andrejewild/youtube-discord-vless-2026": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:17:59.110875+00:00",
-    "last_checked": "2026-12-16T16:44:31.113161+00:00",
-    "last_link_count": 32,
-    "last_seen": "2026-12-16T16:44:31.113161+00:00",
-    "updated_at": "2026-12-16T15:55:11Z"
+    "last_checked": "2026-12-16T23:46:20.115980+00:00",
+    "last_link_count": 38,
+    "last_seen": "2026-12-16T23:46:20.115980+00:00",
+    "updated_at": "2026-12-16T23:37:02Z"
   },
   "Argh94/V2RayAutoConfig": {
     "last_seen": "2026-12-10T08:12:04.220259+00:00"
@@ -266,6 +266,14 @@
     "last_seen": "2026-12-13T21:20:01.413337+00:00",
     "updated_at": "2026-12-13T20:55:35Z"
   },
+  "XTLS/Xray-core": {
+    "default_branch": "main",
+    "first_seen": "2026-12-16T23:46:19.453319+00:00",
+    "last_checked": "2026-12-16T23:46:19.453319+00:00",
+    "last_link_count": 0,
+    "last_seen": "2026-12-16T23:46:19.453319+00:00",
+    "updated_at": "2026-12-16T23:39:48Z"
+  },
   "awesome-vpn/awesome-vpn": {
     "default_branch": "master",
     "first_seen": "2026-12-10T10:52:43.030614+00:00",
@@ -277,10 +285,10 @@
   "barry-far/V2ray-Config": {
     "default_branch": "main",
     "first_seen": "2026-12-10T15:54:28.213357+00:00",
-    "last_checked": "2026-12-15T11:53:01.672953+00:00",
-    "last_link_count": 16587,
-    "last_seen": "2026-12-15T11:53:01.672953+00:00",
-    "updated_at": "2026-12-15T09:10:04Z"
+    "last_checked": "2026-12-16T23:46:26.798818+00:00",
+    "last_link_count": 10892,
+    "last_seen": "2026-12-16T23:46:26.798818+00:00",
+    "updated_at": "2026-12-16T23:29:09Z"
   },
   "bq2015/FreeProxies": {
     "default_branch": "main",

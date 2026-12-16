@@ -1,26 +1,32 @@
 [
   {
-    "link": "vless://ada7e824-5efe-46f9-bbe9-0568f7798800@82.202.180.130:443?encryption=none&fp=firefox&mode=gun&pbk=w_hrubefrDzoh5rEB3jFTx4j-t7o1HMyyo1bAE1a8D0&security=reality&serviceName=google.storage.v2.Storage&sid=316d0a3751f3122d&sni=api-05.maxcdn.lc&type=grpc#07%20%F0%9F%87%AB%F0%9F%87%B7%2007%20%E2%80%A2%20%D1%84%D1%80%D0%B0%D0%BD%D1%86%D0%B8%D1%8F%20%E2%80%A2%20%D0%BE%D0%B1%D1%85%D0%BE%D0%B4%20%231%20%7C%20mega%20vpn%20%40vpnsmegabot",
+    "link": "vless://05295050-c3de-46a0-a563-96314ac6f5e8@f96eb7fd66d4.salzivo.ir:5531?security=reality&encryption=none&pbk=2OuZJuGEcFH3briNXZhKUPmvyDbq86JHdGRi5s-vEwg&headerType=&fp=chrome&type=tcp&sni=www.hetzner.com&sid=67d105061597d8aa#MTMVPN-2021",
     "status": "slow",
     "reason": "slow_response",
-    "latency_ms": 4042
+    "latency_ms": 3138
   },
   {
-    "link": "vless://8344360f-0349-4784-a19f-33fd92e89389@172.64.80.1:443?mode=gun&security=tls&encryption=none&insecure=0&fp=chrome&type=grpc&serviceName=v3-direct&allowInsecure=0&sni=sync.2ml.bid#%20mega%20vpn%20%28mega%20vpn%29%20%D0%B2%20%D1%82%D0%B3%20-%3E%20%40vpnsmegabot",
+    "link": "vless://05295050-c3de-46a0-a563-96314ac6f5e8@f96eb7fd66d4.salzivo.ir:5531?pbk=2OuZJuGEcFH3briNXZhKUPmvyDbq86JHdGRi5s-vEwg&sid=67d105061597d8aa&fp=chrome&security=reality&sni=www.hetzner.com#@fastkanfig",
     "status": "slow",
     "reason": "slow_response",
-    "latency_ms": 10052
+    "latency_ms": 3250
   },
   {
-    "link": "vless://8344360f-0349-4784-a19f-33fd92e89389@104.16.183.101:443?encryption=none&host=sync.2ml.bid&insecure=0&mode=gun&security=tls&serviceName=v3-direct&sni=sync.2ml.bid&type=grpc&fp=safari#02%20%F0%9F%87%A8%F0%9F%87%B3%2002%20%E2%80%A2%20%D0%BA%D0%B8%D1%82%D0%B0%D0%B9%20%231%20%7C%20mega%20vpn%20%40vpnsmegabot",
+    "link": "vless://18805ff3-b420-45de-af18-93be14024ae8@47.251.25.74:443?security=reality&encryption=none&pbk=H56cOJhw0xw76lDEpt7IuJJmVGemK6_CK34KtHwDMX8&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=www.amazon.com#@ConfigV2RayNG",
     "status": "slow",
     "reason": "slow_response",
-    "latency_ms": 10080
+    "latency_ms": 3404
   },
   {
-    "link": "vless://8344360f-0349-4784-a19f-33fd92e89389@104.19.28.32:443?encryption=none&security=tls&sni=sync.2ml.bid&fp=chrome&type=grpc&authority=&serviceName=v3-direct&mode=gun#03%20%F0%9F%87%B2%F0%9F%87%B0%2003%20%E2%80%A2%20%D0%BC%D0%B0%D0%BA%D0%B5%D0%B4%D0%BE%D0%BD%D0%B8%D1%8F%20%231%20%7C%20mega%20vpn%20%40vpnsmegabot",
+    "link": "vless://1d1eda2e-0bd7-4478-877b-1c5425c6c4dd@cloud-de01.dynv6.net:443?security=reality&type=tcp&packetEncoding=xudp&sni=tradingview.com&fp=chrome&flow=xtls-rprx-vision&sid=8f3c6e2a1b5d4f09&pbk=yr_opKG6DGTppNDXkk-DhGSYJZXbb9o-caexk2FZO38&encryption=none#🇩🇪",
     "status": "slow",
     "reason": "slow_response",
-    "latency_ms": 10877
+    "latency_ms": 3510
+  },
+  {
+    "link": "vless://0ef68b29-266e-4e0a-b935-eaa02975a439@31.56.18.99:443?security=reality&encryption=none&pbk=RtoBkG8dr6pam2Z7bskxQxSlw17C1pDfzYeafDo2nG8&headerType=none&fp=chrome&spx=/&type=tcp&flow=xtls-rprx-vision&sni=play.cloudconsole.ru&sid=d16188300cd57a53#@ConfigV2RayNG",
+    "status": "slow",
+    "reason": "slow_response",
+    "latency_ms": 5136
   }
 ]
