@@ -15,6 +15,14 @@
     "last_seen": "2026-12-17T04:43:40.668637+00:00",
     "updated_at": "2026-12-17T04:03:17Z"
   },
+  "0xccbox/fetu": {
+    "default_branch": "main",
+    "first_seen": "2026-12-17T19:32:25.475114+00:00",
+    "last_checked": "2026-12-17T19:32:25.475114+00:00",
+    "last_link_count": 28,
+    "last_seen": "2026-12-17T19:32:25.475114+00:00",
+    "updated_at": "2026-12-17T17:35:53Z"
+  },
   "4n0nymou3/tcb": {
     "default_branch": "main",
     "first_seen": "2026-12-16T16:44:58.994243+00:00",
@@ -58,50 +66,50 @@
   "Andrejewild/bypass-whitelist-vpn": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:18:00.008016+00:00",
-    "last_checked": "2026-12-17T04:43:29.159742+00:00",
-    "last_link_count": 36,
-    "last_seen": "2026-12-17T04:43:29.159742+00:00",
-    "updated_at": "2026-12-17T04:25:38Z"
+    "last_checked": "2026-12-17T19:31:41.371120+00:00",
+    "last_link_count": 40,
+    "last_seen": "2026-12-17T19:31:41.371120+00:00",
+    "updated_at": "2026-12-17T18:51:51Z"
   },
   "Andrejewild/happ-v2rayng-configs": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:18:00.922089+00:00",
-    "last_checked": "2026-12-17T04:43:29.763378+00:00",
-    "last_link_count": 36,
-    "last_seen": "2026-12-17T04:43:29.763378+00:00",
-    "updated_at": "2026-12-17T04:25:25Z"
+    "last_checked": "2026-12-17T19:31:42.321571+00:00",
+    "last_link_count": 40,
+    "last_seen": "2026-12-17T19:31:42.321571+00:00",
+    "updated_at": "2026-12-17T18:51:39Z"
   },
   "Andrejewild/hiddify-singbox-configs-ru": {
     "default_branch": "main",
     "first_seen": "2026-12-11T22:52:35.427874+00:00",
-    "last_checked": "2026-12-17T04:43:28.528665+00:00",
-    "last_link_count": 36,
-    "last_seen": "2026-12-17T04:43:28.528665+00:00",
-    "updated_at": "2026-12-17T04:25:51Z"
+    "last_checked": "2026-12-17T19:31:40.275139+00:00",
+    "last_link_count": 40,
+    "last_seen": "2026-12-17T19:31:40.275139+00:00",
+    "updated_at": "2026-12-17T18:52:02Z"
   },
   "Andrejewild/megavpn-russia-official": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:18:02.848636+00:00",
-    "last_checked": "2026-12-17T04:43:31.036408+00:00",
-    "last_link_count": 36,
-    "last_seen": "2026-12-17T04:43:31.036408+00:00",
-    "updated_at": "2026-12-17T04:24:59Z"
+    "last_checked": "2026-12-17T19:31:44.638700+00:00",
+    "last_link_count": 40,
+    "last_seen": "2026-12-17T19:31:44.638700+00:00",
+    "updated_at": "2026-12-17T18:51:11Z"
   },
   "Andrejewild/vless-free-keys-russia": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:18:01.898124+00:00",
-    "last_checked": "2026-12-17T04:43:30.403670+00:00",
-    "last_link_count": 36,
-    "last_seen": "2026-12-17T04:43:30.403670+00:00",
-    "updated_at": "2026-12-17T04:25:13Z"
+    "last_checked": "2026-12-17T19:31:43.246000+00:00",
+    "last_link_count": 40,
+    "last_seen": "2026-12-17T19:31:43.246000+00:00",
+    "updated_at": "2026-12-17T18:51:26Z"
   },
   "Andrejewild/youtube-discord-vless-2026": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:17:59.110875+00:00",
-    "last_checked": "2026-12-17T04:43:27.877032+00:00",
-    "last_link_count": 36,
-    "last_seen": "2026-12-17T04:43:27.877032+00:00",
-    "updated_at": "2026-12-17T04:26:03Z"
+    "last_checked": "2026-12-17T19:31:39.326272+00:00",
+    "last_link_count": 40,
+    "last_seen": "2026-12-17T19:31:39.326272+00:00",
+    "updated_at": "2026-12-17T18:52:13Z"
   },
   "Argh94/V2RayAutoConfig": {
     "last_seen": "2026-12-10T08:12:04.220259+00:00"
@@ -109,10 +117,10 @@
   "Au1rxx/free-vpn-subscriptions": {
     "default_branch": "main",
     "first_seen": "2026-12-10T10:52:31.687081+00:00",
-    "last_checked": "2026-12-16T05:35:46.460568+00:00",
+    "last_checked": "2026-12-17T19:32:00.180759+00:00",
     "last_link_count": 4,
-    "last_seen": "2026-12-16T05:35:46.460568+00:00",
-    "updated_at": "2026-12-16T05:32:13Z"
+    "last_seen": "2026-12-17T19:32:00.180759+00:00",
+    "updated_at": "2026-12-17T18:40:10Z"
   },
   "Axieyun/clash-switch": {
     "default_branch": "main",
@@ -141,10 +149,10 @@
   "ClickDevTech/CELERITY-panel": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:18:20.441599+00:00",
-    "last_checked": "2026-12-11T05:18:20.441599+00:00",
+    "last_checked": "2026-12-17T19:32:04.832885+00:00",
     "last_link_count": 0,
-    "last_seen": "2026-12-11T05:18:20.441599+00:00",
-    "updated_at": "2026-12-11T02:08:57Z"
+    "last_seen": "2026-12-17T19:32:04.832885+00:00",
+    "updated_at": "2026-12-17T18:35:56Z"
   },
   "DarknessShade/Masque-Generator": {
     "default_branch": "main",
@@ -205,10 +213,10 @@
   "MHSanaei/3x-ui": {
     "default_branch": "main",
     "first_seen": "2026-12-10T10:32:31.904791+00:00",
-    "last_checked": "2026-12-17T12:26:01.948244+00:00",
+    "last_checked": "2026-12-17T19:31:31.342012+00:00",
     "last_link_count": 26,
-    "last_seen": "2026-12-17T12:26:01.948244+00:00",
-    "updated_at": "2026-12-17T12:16:14Z"
+    "last_seen": "2026-12-17T19:31:31.342012+00:00",
+    "updated_at": "2026-12-17T19:28:06Z"
   },
   "MahanKenway/Freedom-V2Ray": {
     "default_branch": "main",
@@ -261,18 +269,18 @@
   "Pawdroid/Free-servers": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:17:50.381692+00:00",
-    "last_checked": "2026-12-17T12:25:44.090629+00:00",
+    "last_checked": "2026-12-17T19:32:18.601606+00:00",
     "last_link_count": 0,
-    "last_seen": "2026-12-17T12:25:44.090629+00:00",
-    "updated_at": "2026-12-17T12:24:11Z"
+    "last_seen": "2026-12-17T19:32:18.601606+00:00",
+    "updated_at": "2026-12-17T18:02:34Z"
   },
   "SulgX/SulgX-Panel": {
     "default_branch": "Beta",
     "first_seen": "2026-12-15T11:52:46.175777+00:00",
-    "last_checked": "2026-12-15T11:52:46.175777+00:00",
+    "last_checked": "2026-12-17T19:32:33.116434+00:00",
     "last_link_count": 0,
-    "last_seen": "2026-12-15T11:52:46.175777+00:00",
-    "updated_at": "2026-12-15T10:20:33Z"
+    "last_seen": "2026-12-17T19:32:33.116434+00:00",
+    "updated_at": "2026-12-17T16:11:54Z"
   },
   "SysAdminDoc/HushFacebook": {
     "default_branch": "main",
@@ -281,6 +289,14 @@
     "last_link_count": 0,
     "last_seen": "2026-12-13T21:20:01.413337+00:00",
     "updated_at": "2026-12-13T20:55:35Z"
+  },
+  "WLget/V2Ray_configs_64": {
+    "default_branch": "master",
+    "first_seen": "2026-12-17T19:32:31.581492+00:00",
+    "last_checked": "2026-12-17T19:32:31.581492+00:00",
+    "last_link_count": 8,
+    "last_seen": "2026-12-17T19:32:31.581492+00:00",
+    "updated_at": "2026-12-17T16:23:31Z"
   },
   "XTLS/Xray-core": {
     "default_branch": "main",
@@ -293,10 +309,10 @@
   "YuanDevTeam/OneXray": {
     "default_branch": "main",
     "first_seen": "2026-12-17T04:43:23.609505+00:00",
-    "last_checked": "2026-12-17T04:43:23.609505+00:00",
+    "last_checked": "2026-12-17T19:31:52.730899+00:00",
     "last_link_count": 1,
-    "last_seen": "2026-12-17T04:43:23.609505+00:00",
-    "updated_at": "2026-12-17T04:36:34Z"
+    "last_seen": "2026-12-17T19:31:52.730899+00:00",
+    "updated_at": "2026-12-17T18:50:23Z"
   },
   "anondevxx/titanium-download-manager": {
     "default_branch": "main",
@@ -317,10 +333,10 @@
   "barry-far/V2ray-Config": {
     "default_branch": "main",
     "first_seen": "2026-12-10T15:54:28.213357+00:00",
-    "last_checked": "2026-12-16T23:46:26.798818+00:00",
-    "last_link_count": 10892,
-    "last_seen": "2026-12-16T23:46:26.798818+00:00",
-    "updated_at": "2026-12-16T23:29:09Z"
+    "last_checked": "2026-12-17T19:32:39.201514+00:00",
+    "last_link_count": 10598,
+    "last_seen": "2026-12-17T19:32:39.201514+00:00",
+    "updated_at": "2026-12-17T16:10:25Z"
   },
   "black-ant/Ant-Browser": {
     "default_branch": "master",
@@ -333,10 +349,10 @@
   "bq2015/FreeProxies": {
     "default_branch": "main",
     "first_seen": "2026-12-15T11:52:02.663856+00:00",
-    "last_checked": "2026-12-16T16:44:17.454313+00:00",
+    "last_checked": "2026-12-17T19:32:19.602296+00:00",
     "last_link_count": 0,
-    "last_seen": "2026-12-16T16:44:17.454313+00:00",
-    "updated_at": "2026-12-16T16:27:49Z"
+    "last_seen": "2026-12-17T19:32:19.602296+00:00",
+    "updated_at": "2026-12-17T18:01:33Z"
   },
   "buddingworld/MitmGUI": {
     "default_branch": "master",
@@ -349,10 +365,10 @@
   "cbusifabcap/daily_free_vpn": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:18:54.683097+00:00",
-    "last_checked": "2026-12-15T11:52:30.572931+00:00",
-    "last_link_count": 1332,
-    "last_seen": "2026-12-15T11:52:30.572931+00:00",
-    "updated_at": "2026-12-15T11:06:05Z"
+    "last_checked": "2026-12-17T19:32:28.192665+00:00",
+    "last_link_count": 1635,
+    "last_seen": "2026-12-17T19:32:28.192665+00:00",
+    "updated_at": "2026-12-17T17:32:45Z"
   },
   "chatgpt-helper-tech/airport-access": {
     "default_branch": "main",
@@ -389,10 +405,10 @@
   "dreamboxone/zirgozar": {
     "default_branch": "master",
     "first_seen": "2026-12-16T16:44:56.663289+00:00",
-    "last_checked": "2026-12-16T16:44:56.663289+00:00",
+    "last_checked": "2026-12-17T19:31:36.177370+00:00",
     "last_link_count": 0,
-    "last_seen": "2026-12-16T16:44:56.663289+00:00",
-    "updated_at": "2026-12-16T15:21:44Z"
+    "last_seen": "2026-12-17T19:31:36.177370+00:00",
+    "updated_at": "2026-12-17T19:13:53Z"
   },
   "everett7623/airport-recommendations-2026": {
     "default_branch": "main",
@@ -461,10 +477,10 @@
   "igareck/vpn-configs-for-russia": {
     "default_branch": "main",
     "first_seen": "2026-12-10T15:54:21.527861+00:00",
-    "last_checked": "2026-12-10T15:54:21.527861+00:00",
-    "last_link_count": 60,
-    "last_seen": "2026-12-10T15:54:21.527861+00:00",
-    "updated_at": "2026-12-10T14:47:31Z"
+    "last_checked": "2026-12-17T19:32:12.982097+00:00",
+    "last_link_count": 101,
+    "last_seen": "2026-12-17T19:32:12.982097+00:00",
+    "updated_at": "2026-12-17T18:11:33Z"
   },
   "indelingDanil/MyAppVPN-subs": {
     "default_branch": "main",
@@ -505,6 +521,14 @@
     "last_link_count": 24,
     "last_seen": "2026-12-11T05:18:58.346992+00:00",
     "updated_at": "2026-12-10T23:17:44Z"
+  },
+  "leo33rus/auto-installer-cdn-4.0": {
+    "default_branch": "main",
+    "first_seen": "2026-12-17T19:32:30.291315+00:00",
+    "last_checked": "2026-12-17T19:32:30.291315+00:00",
+    "last_link_count": 0,
+    "last_seen": "2026-12-17T19:32:30.291315+00:00",
+    "updated_at": "2026-12-17T16:48:19Z"
   },
   "mehdirzfx/v2ray-sub": {
     "default_branch": "main",
@@ -569,6 +593,14 @@
     "last_link_count": 0,
     "last_seen": "2026-12-13T04:20:43.442127+00:00",
     "updated_at": "2026-12-13T03:41:52Z"
+  },
+  "obuqwe/native-tunnel": {
+    "default_branch": "main",
+    "first_seen": "2026-12-17T19:31:38.349546+00:00",
+    "last_checked": "2026-12-17T19:31:38.349546+00:00",
+    "last_link_count": 14,
+    "last_seen": "2026-12-17T19:31:38.349546+00:00",
+    "updated_at": "2026-12-17T19:04:16Z"
   },
   "oviron/flint": {
     "default_branch": "main",
@@ -650,6 +682,22 @@
     "last_seen": "2026-12-11T05:17:58.182337+00:00",
     "updated_at": "2026-12-11T04:03:05Z"
   },
+  "vegych/Twitch-Channel-Points-Miner-v3": {
+    "default_branch": "main",
+    "first_seen": "2026-12-17T19:31:25.078802+00:00",
+    "last_checked": "2026-12-17T19:31:25.078802+00:00",
+    "last_link_count": 0,
+    "last_seen": "2026-12-17T19:31:25.078802+00:00",
+    "updated_at": "2026-12-17T19:31:03Z"
+  },
+  "whypuss/why666": {
+    "default_branch": "main",
+    "first_seen": "2026-12-17T19:32:29.481576+00:00",
+    "last_checked": "2026-12-17T19:32:29.481576+00:00",
+    "last_link_count": 0,
+    "last_seen": "2026-12-17T19:32:29.481576+00:00",
+    "updated_at": "2026-12-17T16:55:33Z"
+  },
   "xiyousuiyuan/clash-subscription-manager": {
     "default_branch": "main",
     "first_seen": "2026-12-15T11:52:41.453374+00:00",
@@ -677,9 +725,9 @@
   "zhuhaiuk/free-nodes": {
     "default_branch": "main",
     "first_seen": "2026-12-10T10:52:19.346426+00:00",
-    "last_checked": "2026-12-11T15:16:01.245641+00:00",
+    "last_checked": "2026-12-17T19:32:06.962327+00:00",
     "last_link_count": 0,
-    "last_seen": "2026-12-11T15:16:01.245641+00:00",
-    "updated_at": "2026-12-11T15:14:59Z"
+    "last_seen": "2026-12-17T19:32:06.962327+00:00",
+    "updated_at": "2026-12-17T18:15:10Z"
   }
 }

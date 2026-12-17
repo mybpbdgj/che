@@ -1,33 +1,5 @@
 [
   {
-    "link": "vless://u@d.example:443?",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://u-1@d.example:443?security=reality&pbk=PK&sid=AB&support-x25519mlkem768=false&fp=safari&alpn=h2,http/1.1&pcs=sha256&packetEncoding=packet&type=ws&path=/ws&host=ws.example&ed=2048&eh=X-Early&encryption=none&flow=XTLS-RPRX-VISION#rich",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://u-2@d.example:80?pbk=PK&support-x25519mlkem768=1&packetEncoding=none&type=tcp&headerType=http&host=h.example&path=/p&method=POST#http",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://u-3@d.example:443?pbk=PK&support-x25519mlkem768=bad&type=http#h2",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://u-4@d.example:443?type=xhttp&path=/x&host=x.example&mode=stream-one#xh",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://u@d.example:443?type=ws&ed=bad#err",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://u@a.example:443?type=xhttp&path=/up&extra={encoded_extra}#xh",
-    "reason": "invalid_uuid"
-  },
-  {
     "link": "vless://id@example.test:443",
     "reason": "invalid_uuid"
   },
@@ -56,103 +28,135 @@
     "reason": "invalid_uuid"
   },
   {
-    "link": "vless://44af9dcf-b87f-40e7-ef12-b2442cdcaa76@91.107.167.217:8080?security=none&encryption=none&seed=7Jr2tx4ePA&headerType=none&type=kcp#%40VMESSIRAN+%D8%B3%D8%B1%D9%88%D8%B1+%DB%B2%DB%B9+%D8%A8%D9%87%D9%85%D9%86trojan://telegram-id-directvpn@44.200.243.122:22222?security=tls&alpn=http/1.1&headerType=none&type=tcp&sni=trj.rollingnext.co.uk#%40VMESSIRAN+%D8%B3%D8%B1%D9%88%D8%B1+%DB%B2%DB%B9+%D8%A8%D9%87%D9%85%D9%86vmess://eyJhZGQiOiI0NS44NS4xMTguODgiLCJhaWQiOiIwIiwiYWxwbiI6IiIsImhvc3QiOiJoc3RyMTY3NTUyMDEwNjI3MC5haWRhcHAubGlmZSIsImlkIjoiZWUzMGQzZmYtZGExNC00ZWE4LWJjZDItMDJlOGVlMzY2N2RlIiwibmV0Ijoid3MiLCJwYXRoIjoiL2FpZGFwcC5saWZldndzIiwicG9ydCI6IjQ0MyIsInBzIjoiQFZNRVNTSVJBTiDYs9ix2YjYsSDbstu5INio2YfZhdmGIiwic2N5IjoiYXV0byIsInNuaSI6ImhzdHIxNjc1NTIwMTA2MjcwLmFpZGFwcC5saWZlIiwidGxzIjoidGxzIiwidHlwZSI6IiIsInYiOiIyIn0=vmess://eyJhZGQiOiIxMy40MC4zLjE0MyIsImFpZCI6IjAiLCJhbHBuIjoiIiwiaG9zdCI6IiIsImlkIjoiN2NiNzI4ODMtOTYzNS00NmViLTg1MzEtOGQ2OTc5MjdmZjA0IiwibmV0IjoidGNwIiwicGF0aCI6IiIsInBvcnQiOiIxMTExMSIsInBzIjoiQFZNRVNTSVJBTiDYs9ix2YjYsSDbstu5INio2YfZhdmGIiwic2N5IjoiY2hhY2hhMjAtcG9seTEzMDUiLCJzbmkiOiIiLCJ0bHMiOiIiLCJ0eXBlIjoibm9uZSIsInYiOiIyIn0=vmess://eyJhZGQiOiI5MS4xMDcuMTM0LjYwIiwiYWlkIjoiMCIsImFscG4iOiIiLCJob3N0IjoiIiwiaWQiOiI2ZjUxNDg3OC05NTEzLTQzOTMtYTY4Zi0xMjI1ZGU0OTYwYTciLCJuZXQiOiJ0Y3AiLCJwYXRoIjoiLyIsInBvcnQiOiI0NDMiLCJwcyI6IkBWTUVTU0lSQU4g2LPYsdmI2LEg27LbuSDYqNmH2YXZhiIsInNjeSI6ImF1dG8iLCJzbmkiOiIiLCJ0bHMiOiIiLCJ0eXBlIjoiaHR0cCIsInYiOiIyIn0=vmess://eyJhZGQiOiIxNzIuNjQuMTYwLjM3IiwiYWlkIjoiMCIsImFscG4iOiIiLCJob3N0IjoiaHN0cjE2NzU1MjAxMDYyNzAuYWlkYXBwLmxpZmUiLCJpZCI6ImVlMzBkM2ZmLWRhMTQtNGVhOC1iY2QyLTAyZThlZTM2NjdkZSIsIm5ldCI6IndzIiwicGF0aCI6Ii9haWRhcHAubGlmZXZ3cyIsInBvcnQiOiI0NDMiLCJwcyI6IkBWTUVTU0lSQU4g2LPYsdmI2LEg27LbuSDYqNmH2YXZhiIsInNjeSI6ImF1dG8iLCJzbmkiOiJoc3RyMTY3NTUyMDEwNjI3MC5haWRhcHAubGlmZSIsInRscyI6InRscyIsInR5cGUiOiIiLCJ2IjoiMiJ9",
-    "reason": "unsupported_network:kcp"
-  },
-  {
-    "link": "vless://8a3f7f73-1959-46ce-8f04-1b657ea56715@43.165.7.185:443?security=reality&amp;encryption=none&amp;pbk=5MU2xZRm3k2e1hqcTQ5PZxtf1qQSC8GA5FW-Is0cTSQ&amp;headerType=none&amp;fp=chrome&amp;spx=%2F&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=www.microsoft.com&amp;sid=ef93f16f",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://31860780-52e5-4778-883f-899b6a478a0e@my-kajang-01.822997.xyz:50022?sni=apple.com&flow=xtls-rprx-vision-udp443&fp=chrome&security=tls#%E6%96%B0%E5%8A%A0%E5%9D%A1_121623341",
-    "reason": "unsupported_flow"
-  },
-  {
-    "link": "vless://631ee34f-4faf-4ad7-b49d-e6f50403cf0e@89.105.197.203:443?security=reality&amp;encryption=none&amp;pbk=mza5Hn1aolSz65qu-UwvBP3oesxMe25r11o4nxvikF0&amp;headerType=none&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=anyfile2file.com&amp;sid=64c1fe36c7846400",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://549766c3-fa5f-471e-8031-ffc1f8d5064f@5.35.44.218:8443?security=reality&amp;encryption=none&amp;pbk=bxCIwojWO_edyWgi_QS-BOEnbX-prYu5B1hN_7Skgnc&amp;headerType=none&amp;fp=ios&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=nl17.blog-forme.ru&amp;sid=b6efdae4d829da97",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://7634c38f-73ba-4dd5-8065-c3179158e1ff@93.183.89.244:4434?security=tls&flow=xtls-rprx-vision-udp443&sni=apple.com&fp=chrome#🔒",
-    "reason": "unsupported_flow"
-  },
-  {
-    "link": "vless://6dd17e9f-5b7c-466d-a53a-7c30f5dc8338@191.217.253.12:443?security=reality&amp;encryption=none&amp;pbk=fNfokzklCF4l_c8k8PciOCjm5ecNoF_sNLjEtaO-xzI&amp;headerType=none&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=191.217.253.12&amp;sid=db04ce8bdb8900f1",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://702c098f-a29a-415d-af86-cf72a437c200@64.176.68.18:443?security=reality&amp;flow=xtls-rprx-vision&amp;sni=cenl.org&amp;type=tcp&amp;fp=chrome&amp;pbk=jwdDqazbeRaR7gxqjBTFaC566Nv10tJewF9tlKrp-Wk&amp;sid=e520d0583ca8295d",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://71091100-c6ed-41fa-84ac-acf7ff9eeb7f@212.46.33.90:443?security=reality&amp;encryption=none&amp;pbk=z37XIezsPyfMgmdXyFd9qT4C4maDAs1OcRt-wfyrXVo&amp;headerType=none&amp;fp=chrome&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=slowkd.sadiepinki.com&amp;sid=9c2378562188c3cb",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://e0216964-ffa1-4d39-82c4-0e40879a470d@185.32.6.26:443?security=reality&amp;encryption=none&amp;pbk=XYkuP_Keu-yL7EQ8xZc4RTmcVAfp06Z1onV2ZNrlsHM&amp;headerType=none&amp;fp=firefox&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=stable.nullo.pro&amp;sid=c31f187b",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://4201786b-d99b-4147-a5f0-20d47acddb81@150.251.143.253:443?security=reality&amp;encryption=none&amp;pbk=MzgB17ZFbKqs8pbC3EscTzHid_ENc-k_Cp6nXl-2knw&amp;headerType=none&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=4935e4t.de25.h1clayd.click&amp;sid=6976d670818644cc",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://f8842728-bf43-47e2-83bf-283e21f33664@94.249.188.202:43000?security=reality&amp;encryption=none&amp;pbk=TdLpPmh5-Tbcj3bUPp7uw9znQ_Asao8z9jG7Eccrhwk&amp;headerType=none&amp;fp=random&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=94.249.188.202&amp;sid=7887c27d",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://f89f6a45-0ef5-463e-b0ce-10ceb7ba6044@45.9.120.46:443?security=reality&amp;encryption=none&amp;pbk=_PmAltJdmbTFK8AH3rdXjDki7uCLFhfQ3ZNdTY3lUjQ&amp;headerType=none&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=805c0et.il1.safetunn.shop&amp;sid=f29a40c384d08fe7",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://9a597d68-6688-4046-bf24-a5a541e115e0@185.117.88.9:8443?security=reality&amp;encryption=none&amp;pbk=6FI4VM9WlQEGVjyCvLDQLz1jOkrzzhtfGl9eQTBn6HU&amp;headerType=none&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=www.apple.com&amp;sid=f8d0271b4b5f9efc",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://1d1eda2e-0bd7-4478-877b-1c5425c6c4dd@194.104.9.44:443?security=reality&amp;encryption=none&amp;pbk=yr_opKG6DGTppNDXkk-DhGSYJZXbb9o-caexk2FZO38&amp;headerType=none&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=tradingview.com&amp;sid=8f3c6e2a1b5d4f09",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://1lpxy6haqm@45.15.167.13:443",
+    "link": "vless://uuid@split.example.com:443?security=tls&sni=split.example.com",
     "reason": "invalid_uuid"
   },
   {
-    "link": "vless://0a2204e1-ff34-469d-bfa3-c0a6604e4986@83.141.71.5:443?security=reality&amp;encryption=none&amp;pbk=PaQb6LRErhK7aFR5SCK205gr5fxCtYRUJSBGCXOs51o&amp;host=%2F%3FTELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI&amp;headerType=none&amp;fp=edge&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=addons.mozilla.org&amp;sid=1ef51449",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://0f02479d-d8e9-49f1-944d-4980881e89fb@94.249.165.11:443?security=reality&amp;encryption=none&amp;pbk=lxTHLawg3X-xE2efHTMvRW3ADmMAs8OyW3rytqAwWVU&amp;headerType=none&amp;fp=qq&amp;spx=%2F&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=app.jugoslavija.uk&amp;sid=152e1b3ac2bf885f",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@91.238.123.9:443?security=reality&amp;encryption=none&amp;pbk=UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY&amp;headerType=none&amp;fp=chrome&amp;type=tcp&amp;sni=04535dt.us8.h1clayd.click&amp;sid=ba2a3dce62b99092",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://cdfcd841-47f1-4002-a235-362538bc6e81@144.31.4.162:443?security=reality&amp;encryption=none&amp;pbk=JaP4bhvIMW-l7T0_RkLra59DeBYI6W9XemKa8MyRPSY&amp;headerType=&amp;fp=firefox&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=utukij.ultra-page.com&amp;sid=6c6082a2223c1d03",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://d0f0a880-0df1-48c9-bdf1-5669fb9483ce@31.76.249.174:443?security=reality&amp;encryption=none&amp;pbk=SB1uC0OEveYjSiS_Nuw9Ld-uVVXWqi794OGnldthY3I&amp;headerType=none&amp;fp=ios&amp;type=tcp&amp;flow=xtls-rprx-vision&amp;sni=conge.ggisopi.su",
-    "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://d15522ca-4673-47a8-8b05-fdbb00cc2ab1@136.148.219.215:443?sni=samtalsrum.mooo.com&flow=xtls-rprx-vision-udp443&fp=firefox&security=tls",
-    "reason": "unsupported_flow"
-  },
-  {
-    "link": "vless://telegram-id-qeshmserver@95.179.138.190:443?type=tcp&security=reality&pbk=ipM5-HQ6sNBZhPGNLNpq8voqMvgxBeL9LDZY4sQ5Yyk&fp=chrome&sni=zula.ir&sid=d2bab77a&spx=/#%F0%9F%87%B3%F0%9F%87%B1%20NL%20%7C%20VLESS%20%7C%20%40qeshmserver%20%231%20%5Bfast%5D",
+    "link": "vless://uuid-valid-1@valid1.example.com:443?security=tls&sni=valid1.example.com#Valid%20One",
     "reason": "invalid_uuid"
   },
   {
-    "link": "vless://8975546a-375c-4966-8064-19fc0f66f30a@31.76.80.69:2083?mode=auto&path=/&security=reality&encryption=none&extra={",
-    "reason": "reality_without_pbk"
+    "link": "vless://fake@127.0.0.1:443#%F0%9F%93%8A%20Remaining:%2084%20GB",
+    "reason": "invalid_uuid"
   },
   {
-    "link": "vless://a8dffcbf-d83e-4711-8694-3a865c39704f@109.122.201.190:8448?mode=stream-one&path=/static/app/v3&security=reality&encryption=none&extra={",
-    "reason": "reality_without_pbk"
+    "link": "vless://fake@0.0.0.0:443#Traffic%20Zero",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://fake@info.example.com:0#Traffic",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://fake@info.example.com:70000#Expire",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://fake@localhost:443#Max%20devices%20reached",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://uuid-valid-2@valid2.example.com:443#Traffic%20US",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://uuid-one@one.example.com:443#One",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://uuid@node.example.com:443",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://11111111-1111-1111-1111-111111111111@192.0.2.1:443?type=tcp&flow=none&security=reality&pbk=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA&sni=tls-a.example#NoFlowReality",
+    "reason": "unsupported_flow"
+  },
+  {
+    "link": "vless://$user@node-a.example:8443#$name",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$user@node-a.example:443",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$uuid@node-a.example:443",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$uuid@node-a.example:8443",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://11111111-1111-1111-1111-111111111111@192.0.2.2:443?security=reality&pbk=test#$a",
+    "reason": "reality_without_sni"
+  },
+  {
+    "link": "vless://$uuid@cdn-lt.example:443?type=ws&security=tls&path=/ws#$l1",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$uuid@$host:443?type=$type&security=reality&pbk=test",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$uuid@de-ws.example:443?type=ws&security=tls#$g1",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$uuid@de-a.example:443?security=reality&pbk=t#${Uri.encodeComponent(",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$uuid@de-b.example:443?security=reality&pbk=t#${Uri.encodeComponent(",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$uuid@198.51.100.10:443?security=reality&pbk=test#$l1",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$uuid1@104.21.10.20:443?type=ws&path=/a#Worker%20A",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$uuid2@104.21.10.20:8443?type=ws&path=/b#Worker%20B",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$uuid1@104.21.10.20:443?type=ws#Worker%20A",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$uuid2@104.21.10.20:8443?type=xhttp#Worker%20B",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$uuid1@us1.duckdns.org:443?security=reality&pbk=t#Node",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$uuid@de.example.com:443?type=xhttp&security=reality&pbk=t#$a",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$uuid@de.example.com:8443?type=raw&security=reality&pbk=t#$b",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$uuid@cdn.example.com:443?type=xhttp&security=tls#DE%20Node%20XHTTP",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://188d6799-e350-489d-929a-9a598fdf187f@151.241.173.174:443?security=reality&type=tcp%23%F0%9F%93%9F66%40oneclickvpnkeysvless%3A%2F%2F4b1f802a-1004-4ab1-8f8a-a44c0cb70f87%40202.61.246.28%3A443%3Fencryption%3Dnone&packetEncoding=xudp&sni=www.apple.com&fp=chrome&flow=xtls-rprx-vision&sid=e868a1491c7bbafe&pbk=z2iQILvRZy1tKmZcpgxDIl8re0M6NikdeJxyGEdUTAU#%F0%9F%87%A9%F0%9F%87%AADE_20%7C219KB%2Fs%7CM003-260806",
+    "reason": "unsupported_network:tcp#📟66@oneclickvpnkeysvless://4b1f802a-1004-4ab1-8f8a-a44c0cb70f87@202.61.246.28:443?encryption=none"
+  },
+  {
+    "link": "vless://814bd064-544d-4255-a070-5705c03f6da9@67.220.73.204:18662?security=reality&type=tcp%23%F0%9F%8E%97%EF%B8%8F100%40oneclickvpnkeys&packetEncoding=xudp&sni=www.apple.com&fp=chrome&flow=xtls-rprx-vision&sid=48050fab&pbk=k2hPp0tTW0Da-HK94wYpSCLbuK44LfGqC2MSJIM1Ti0&encryption=none#%F0%9F%87%BA%F0%9F%87%B8US_189%7C940KB%2Fs%7CM003-260806",
+    "reason": "unsupported_network:tcp#🎗️100@oneclickvpnkeys"
+  },
+  {
+    "link": "vless://48ff2b70-e180-582f-8866-d9a2edeed5f5@51.158.206.26:23576?security=reality&type=t%E2%80%A6&packetEncoding=xudp&sni=fuck.rkn&fp=firefox&flow=xtls-rprx-vision&sid=01&pbk=1y5h2FGWKXTJ9xLPCqPo6Mw7RxoZzh6fGkEQKNxpZ3s&encryption=none#%F0%9F%87%B3%F0%9F%87%B1NL_176%7C493KB%2Fs%7CM003-260806",
+    "reason": "unsupported_network:t…"
   }
 ]
