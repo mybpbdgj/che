@@ -213,10 +213,10 @@
   "MHSanaei/3x-ui": {
     "default_branch": "main",
     "first_seen": "2026-12-10T10:32:31.904791+00:00",
-    "last_checked": "2026-12-17T19:31:31.342012+00:00",
+    "last_checked": "2026-12-18T17:25:28.188996+00:00",
     "last_link_count": 26,
-    "last_seen": "2026-12-17T19:31:31.342012+00:00",
-    "updated_at": "2026-12-17T19:28:06Z"
+    "last_seen": "2026-12-18T17:25:28.188996+00:00",
+    "updated_at": "2026-12-18T17:19:54Z"
   },
   "MahanKenway/Freedom-V2Ray": {
     "default_branch": "main",
@@ -269,10 +269,10 @@
   "Pawdroid/Free-servers": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:17:50.381692+00:00",
-    "last_checked": "2026-12-17T19:32:18.601606+00:00",
+    "last_checked": "2026-12-18T17:25:21.440732+00:00",
     "last_link_count": 0,
-    "last_seen": "2026-12-17T19:32:18.601606+00:00",
-    "updated_at": "2026-12-17T18:02:34Z"
+    "last_seen": "2026-12-18T17:25:21.440732+00:00",
+    "updated_at": "2026-12-18T17:22:35Z"
   },
   "SulgX/SulgX-Panel": {
     "default_branch": "Beta",
@@ -333,10 +333,10 @@
   "barry-far/V2ray-Config": {
     "default_branch": "main",
     "first_seen": "2026-12-10T15:54:28.213357+00:00",
-    "last_checked": "2026-12-17T19:32:39.201514+00:00",
-    "last_link_count": 10598,
-    "last_seen": "2026-12-17T19:32:39.201514+00:00",
-    "updated_at": "2026-12-17T16:10:25Z"
+    "last_checked": "2026-12-18T17:25:52.839613+00:00",
+    "last_link_count": 10183,
+    "last_seen": "2026-12-18T17:25:52.839613+00:00",
+    "updated_at": "2026-12-18T17:06:54Z"
   },
   "black-ant/Ant-Browser": {
     "default_branch": "master",
@@ -546,6 +546,30 @@
     "last_seen": "2026-12-17T19:32:30.291315+00:00",
     "updated_at": "2026-12-17T16:48:19Z"
   },
+  "luchiwanzi/dsh-tunnel": {
+    "default_branch": "main",
+    "first_seen": "2026-12-18T17:25:44.295776+00:00",
+    "last_checked": "2026-12-18T17:25:44.295776+00:00",
+    "last_link_count": 13,
+    "last_seen": "2026-12-18T17:25:44.295776+00:00",
+    "updated_at": "2026-12-18T17:12:47Z"
+  },
+  "lukian-akhunov/v2client": {
+    "default_branch": "main",
+    "first_seen": "2026-12-18T17:25:22.390682+00:00",
+    "last_checked": "2026-12-18T17:25:22.390682+00:00",
+    "last_link_count": 0,
+    "last_seen": "2026-12-18T17:25:22.390682+00:00",
+    "updated_at": "2026-12-18T17:21:26Z"
+  },
+  "m4hdisa/Bridge-app": {
+    "default_branch": "main",
+    "first_seen": "2026-12-18T17:25:46.925003+00:00",
+    "last_checked": "2026-12-18T17:25:46.925003+00:00",
+    "last_link_count": 2,
+    "last_seen": "2026-12-18T17:25:46.925003+00:00",
+    "updated_at": "2026-12-18T17:11:04Z"
+  },
   "mehdirzfx/v2ray-sub": {
     "default_branch": "main",
     "first_seen": "2026-12-10T10:52:40.444732+00:00",
@@ -561,6 +585,14 @@
     "last_link_count": 114,
     "last_seen": "2026-12-13T04:20:32.495809+00:00",
     "updated_at": "2026-12-13T04:06:40Z"
+  },
+  "meow-rs/meow-rs": {
+    "default_branch": "main",
+    "first_seen": "2026-12-18T17:25:42.223526+00:00",
+    "last_checked": "2026-12-18T17:25:42.223526+00:00",
+    "last_link_count": 0,
+    "last_seen": "2026-12-18T17:25:42.223526+00:00",
+    "updated_at": "2026-12-18T17:16:54Z"
   },
   "milwad-dev/ConfigRelay": {
     "default_branch": "main",
@@ -633,6 +665,14 @@
     "last_link_count": 0,
     "last_seen": "2026-12-16T16:44:38.826894+00:00",
     "updated_at": "2026-12-16T15:43:06Z"
+  },
+  "pqme/pqc-bench-v1": {
+    "default_branch": "main",
+    "first_seen": "2026-12-18T17:25:36.143228+00:00",
+    "last_checked": "2026-12-18T17:25:36.143228+00:00",
+    "last_link_count": 0,
+    "last_seen": "2026-12-18T17:25:36.143228+00:00",
+    "updated_at": "2026-12-18T17:17:55Z"
   },
   "ripaojiedian/freenode": {
     "default_branch": "main",

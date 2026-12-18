@@ -1,23 +1,63 @@
 [
   {
-    "link": "vless://--DIGiV2RAY---@185.146.173.59:80?path=/Digiv2ray-&security=none&encryption=none&host=digi--v2raycncfs.RadioTeHran.oRG.&type=ws#SE",
+    "link": "vless://id@example.test:443",
     "reason": "invalid_uuid"
   },
   {
-    "link": "vless://--DIGiV2RAY---@discord.gg:80?path=/Digiv2ray-&security=none&encryption=none&host=ædígí.RadioTeHran.oRG.&type=ws#CA",
+    "link": "vless://uuid@a.com:443#one\\ntrojan://pw@b.com:8443#two\\n",
     "reason": "invalid_uuid"
   },
   {
-    "link": "vless://-DIGiV2RAY@185.146.173.59:80?path=/Digiv2ray-&security=none&encryption=none&host=digi--v2raycncfs.RadioTeHran.oRG.&type=ws#SE",
+    "link": "vless://uuid@example.com:443",
     "reason": "invalid_uuid"
   },
   {
-    "link": "vless://-DIGiV2RAY@discord.gg:80?path=/Digiv2ray-&security=none&encryption=none&host=ædígí.RadioTeHran.oRG.&type=ws#CA",
+    "link": "vless://stale@example.com:443",
     "reason": "invalid_uuid"
   },
   {
-    "link": "vless://01ea3b87-b7b1-4aef-b24a-9c43fbd3b26f@fr-tx.sbrf-cdn342.ru:443?encryption=none&flow=xtls-rprx-vision-udp443&security=tls&sni=sub.sbrf-cdn342.ru&type=tcp&headerType=none#FR",
+    "link": "vless://fresh@example.com:443",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://uuid@host:443?security=none#x",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://user@host:443",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://00000000-0000-4000-8000-000000000000@example.com:443?security=none&type=kcp&headerType=http#kcp",
+    "reason": "unsupported_network:kcp"
+  },
+  {
+    "link": "vless://${UUID}@203.0.113.1:443?security=tls#x`).length",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://--DIGiV2RAY---@185.146.173.59:80?path=/Digiv2ray-&security=none&encryption=none&host=digi--v2raycncfs.RadioTeHran.oRG.&type=ws#MTN",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://--DIGiV2RAY---@discord.gg:80?path=/Digiv2ray-&security=none&encryption=none&host=ædígí.RadioTeHran.oRG.&type=ws#MCI",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://-DIGiV2RAY@185.146.173.59:80?path=/Digiv2ray-&security=none&encryption=none&host=digi--v2raycncfs.RadioTeHran.oRG.&type=ws#MTN",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://-DIGiV2RAY@discord.gg:80?path=/Digiv2ray-&security=none&encryption=none&host=ædígí.RadioTeHran.oRG.&type=ws#MCI",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://01ea3b87-b7b1-4aef-b24a-9c43fbd3b26f@fr-tx.sbrf-cdn342.ru:443?encryption=none&flow=xtls-rprx-vision-udp443&security=tls&sni=sub.sbrf-cdn342.ru&type=tcp&headerType=none#Brayirani",
     "reason": "unsupported_flow"
+  },
+  {
+    "link": "vless://01f629d3-b3ff-432b-a1d4-eaeaeb64bae1@spark4.parsclad.ir:56473?mode=auto&path=/dan&security=reality&encryption=none&extra={",
+    "reason": "reality_without_pbk"
   },
   {
     "link": "vless://0d395568-76c1-4264-aa88-4b9d0bfacc25@[2a03:90",
@@ -26,17 +66,5 @@
   {
     "link": "vless://16d65374-b0ed-4344-b73e-f3f1c9fe27b1@31.77.145.230:443?mode=auto&path=/Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12&security=reality&encryption=mlkem768x25519plus.native.0rtt.OvYhQgsj7SgmPa_8dHexZKrLR9EDHDDquJmJpWKsp18&extra={",
     "reason": "reality_without_pbk"
-  },
-  {
-    "link": "vless://1c5c61e1-af38-4424-a445-fe0f607de15c@aisplay.ais.co.th:80?fp=chrome&host=ds6fb3q8fg3nh.cloudfront.net&path=%2Fput&security=false&type=ws#US",
-    "reason": "bad_security:false"
-  },
-  {
-    "link": "vless://1lpxy6haqm@1lpxy6haqm-451516713-direct.zamam.co:443?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&headerType=none&fp=randomized&type=tcp&flow=xtls-rprx-vision&sni=1lpxy6haqm-451516713-direct.zamam.co#Global",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://1lpxy6haqm@45.15.167.13:443?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=1lpxy6haqm-451516713-direct.zamam.co#NL",
-    "reason": "invalid_uuid"
   }
 ]
