@@ -28,11 +28,119 @@
     "reason": "invalid_uuid"
   },
   {
-    "link": "vless://00000000-0000-4000-8000-000000000000@example.com:443?security=none&type=kcp&headerType=http#kcp",
-    "reason": "unsupported_network:kcp"
+    "link": "vless://30980fc4-8789-42df-80d1-0c8e5cd26881@edge.example:443?security=reality&amp;type=xhttp&amp;sni=cdn.example&amp;pbk=ignored#Reality",
+    "reason": "reality_without_pbk"
   },
   {
-    "link": "vless://${UUID}@203.0.113.1:443?security=tls#x`).length",
+    "link": "vless://nebula@provider.test:443#Nebula",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?security=tls#Edge",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?type=xhttp",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?security=tls&type=xhttp",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?type=xhttp&extra=$extra#XHTTP",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@de1.example:443?security=tls#$german?serverDescription=$description",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443#Why%3F%20not",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?security=reality",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?security=reality&sid=ab#bad",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?security=none&pbk=$_realityKey&sid=ab#plain",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?security=tls&sni=edge.example",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?type=xhttp&sit=uuid",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?security=tls&sni=a.example#a",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?security=reality&pbk=$_realityKey&sid=ab",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?security=reality&pbk=$_realityKey",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@bad.example:443?security=reality&pbk=not-a-key#bad\\n",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@good.example:443?security=tls#good",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@bad.example:443?security=reality&sid=ab#bad\\n",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@bad.example:443?security=reality",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@bad.example:443?security=tls&ech=not-base64#bad\\n",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?security=tls&fm=$fm#a",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?security=reality&pbk=$_realityKey&fp=safari#a",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?security=tls&fp=unsafe#a",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?security=tls&fp=bogus#a",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:80?security=none#a",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?security=tls&type=raw#raw",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?security=tls&type=http",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://$_uuid@edge.example:443?security=tls&flow=short#bad",
     "reason": "invalid_uuid"
   },
   {

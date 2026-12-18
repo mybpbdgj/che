@@ -173,10 +173,10 @@
   "Floxu1/UAC-SNI-Spoofer-Android": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:18:41.398527+00:00",
-    "last_checked": "2026-12-18T00:13:13.602497+00:00",
+    "last_checked": "2026-12-18T21:37:43.090492+00:00",
     "last_link_count": 2,
-    "last_seen": "2026-12-18T00:13:13.602497+00:00",
-    "updated_at": "2026-12-17T23:47:20Z"
+    "last_seen": "2026-12-18T21:37:43.090492+00:00",
+    "updated_at": "2026-12-18T21:32:16Z"
   },
   "Floxu1/UAC-SNI-Spoofer-Windows": {
     "default_branch": "main",
@@ -193,6 +193,14 @@
     "last_link_count": 0,
     "last_seen": "2026-12-15T11:52:11.914541+00:00",
     "updated_at": "2026-12-15T11:41:57Z"
+  },
+  "Hoxiee/RainClash": {
+    "default_branch": "dev",
+    "first_seen": "2026-12-18T21:37:48.970949+00:00",
+    "last_checked": "2026-12-18T21:37:48.970949+00:00",
+    "last_link_count": 40,
+    "last_seen": "2026-12-18T21:37:48.970949+00:00",
+    "updated_at": "2026-12-18T21:18:15Z"
   },
   "Jungley8/subconverter-ng": {
     "default_branch": "main",
@@ -213,10 +221,10 @@
   "MHSanaei/3x-ui": {
     "default_branch": "main",
     "first_seen": "2026-12-10T10:32:31.904791+00:00",
-    "last_checked": "2026-12-18T17:25:28.188996+00:00",
+    "last_checked": "2026-12-18T21:37:37.204530+00:00",
     "last_link_count": 26,
-    "last_seen": "2026-12-18T17:25:28.188996+00:00",
-    "updated_at": "2026-12-18T17:19:54Z"
+    "last_seen": "2026-12-18T21:37:37.204530+00:00",
+    "updated_at": "2026-12-18T21:33:04Z"
   },
   "MahanKenway/Freedom-V2Ray": {
     "default_branch": "main",
@@ -333,10 +341,10 @@
   "barry-far/V2ray-Config": {
     "default_branch": "main",
     "first_seen": "2026-12-10T15:54:28.213357+00:00",
-    "last_checked": "2026-12-18T17:25:52.839613+00:00",
-    "last_link_count": 10183,
-    "last_seen": "2026-12-18T17:25:52.839613+00:00",
-    "updated_at": "2026-12-18T17:06:54Z"
+    "last_checked": "2026-12-18T21:37:54.854574+00:00",
+    "last_link_count": 10166,
+    "last_seen": "2026-12-18T21:37:54.854574+00:00",
+    "updated_at": "2026-12-18T21:15:53Z"
   },
   "black-ant/Ant-Browser": {
     "default_branch": "master",
