@@ -1,166 +1,26 @@
 [
   {
-    "link": "vless://id@example.test:443",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://uuid@a.com:443#one\\ntrojan://pw@b.com:8443#two\\n",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://uuid@example.com:443",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://stale@example.com:443",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://fresh@example.com:443",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://uuid@host:443?security=none#x",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://user@host:443",
-    "reason": "invalid_uuid"
-  },
-  {
     "link": "vless://30980fc4-8789-42df-80d1-0c8e5cd26881@edge.example:443?security=reality&amp;type=xhttp&amp;sni=cdn.example&amp;pbk=ignored#Reality",
     "reason": "reality_without_pbk"
   },
   {
-    "link": "vless://nebula@provider.test:443#Nebula",
+    "link": "vless://--DIGiV2RAY---@185.146.173.59:80?path=/Digiv2ray-&security=none&encryption=none&host=digi--v2raycncfs.RadioTeHran.oRG.&type=ws#SE",
     "reason": "invalid_uuid"
   },
   {
-    "link": "vless://$_uuid@edge.example:443?security=tls#Edge",
+    "link": "vless://--DIGiV2RAY---@discord.gg:80?path=/Digiv2ray-&security=none&encryption=none&host=ædígí.RadioTeHran.oRG.&type=ws#CA",
     "reason": "invalid_uuid"
   },
   {
-    "link": "vless://$_uuid@edge.example:443?type=xhttp",
+    "link": "vless://-DIGiV2RAY@185.146.173.59:80?path=/Digiv2ray-&security=none&encryption=none&host=digi--v2raycncfs.RadioTeHran.oRG.&type=ws#SE",
     "reason": "invalid_uuid"
   },
   {
-    "link": "vless://$_uuid@edge.example:443?security=tls&type=xhttp",
+    "link": "vless://-DIGiV2RAY@discord.gg:80?path=/Digiv2ray-&security=none&encryption=none&host=ædígí.RadioTeHran.oRG.&type=ws#CA",
     "reason": "invalid_uuid"
   },
   {
-    "link": "vless://$_uuid@edge.example:443?type=xhttp&extra=$extra#XHTTP",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@de1.example:443?security=tls#$german?serverDescription=$description",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:443#Why%3F%20not",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:443?security=reality",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:443?security=reality&sid=ab#bad",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:443?security=none&pbk=$_realityKey&sid=ab#plain",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:443?security=tls&sni=edge.example",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:443?type=xhttp&sit=uuid",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:443?security=tls&sni=a.example#a",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:443?security=reality&pbk=$_realityKey&sid=ab",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:443?security=reality&pbk=$_realityKey",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@bad.example:443?security=reality&pbk=not-a-key#bad\\n",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@good.example:443?security=tls#good",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@bad.example:443?security=reality&sid=ab#bad\\n",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@bad.example:443?security=reality",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@bad.example:443?security=tls&ech=not-base64#bad\\n",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:443?security=tls&fm=$fm#a",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:443?security=reality&pbk=$_realityKey&fp=safari#a",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:443?security=tls&fp=unsafe#a",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:443?security=tls&fp=bogus#a",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:80?security=none#a",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:443?security=tls&type=raw#raw",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:443?security=tls&type=http",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://$_uuid@edge.example:443?security=tls&flow=short#bad",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://--DIGiV2RAY---@185.146.173.59:80?path=/Digiv2ray-&security=none&encryption=none&host=digi--v2raycncfs.RadioTeHran.oRG.&type=ws#MTN",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://--DIGiV2RAY---@discord.gg:80?path=/Digiv2ray-&security=none&encryption=none&host=ædígí.RadioTeHran.oRG.&type=ws#MCI",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://-DIGiV2RAY@185.146.173.59:80?path=/Digiv2ray-&security=none&encryption=none&host=digi--v2raycncfs.RadioTeHran.oRG.&type=ws#MTN",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://-DIGiV2RAY@discord.gg:80?path=/Digiv2ray-&security=none&encryption=none&host=ædígí.RadioTeHran.oRG.&type=ws#MCI",
-    "reason": "invalid_uuid"
-  },
-  {
-    "link": "vless://01ea3b87-b7b1-4aef-b24a-9c43fbd3b26f@fr-tx.sbrf-cdn342.ru:443?encryption=none&flow=xtls-rprx-vision-udp443&security=tls&sni=sub.sbrf-cdn342.ru&type=tcp&headerType=none#Brayirani",
+    "link": "vless://01ea3b87-b7b1-4aef-b24a-9c43fbd3b26f@fr-tx.sbrf-cdn342.ru:443?encryption=none&flow=xtls-rprx-vision-udp443&security=tls&sni=sub.sbrf-cdn342.ru&type=tcp&headerType=none#FR",
     "reason": "unsupported_flow"
   },
   {
@@ -174,5 +34,13 @@
   {
     "link": "vless://16d65374-b0ed-4344-b73e-f3f1c9fe27b1@31.77.145.230:443?mode=auto&path=/Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12---Join---@Arshiavpn12&security=reality&encryption=mlkem768x25519plus.native.0rtt.OvYhQgsj7SgmPa_8dHexZKrLR9EDHDDquJmJpWKsp18&extra={",
     "reason": "reality_without_pbk"
+  },
+  {
+    "link": "vless://1lpxy6haqm@1lpxy6haqm-451516713-direct.zamam.co:443?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&headerType=none&fp=randomized&type=tcp&flow=xtls-rprx-vision&sni=1lpxy6haqm-451516713-direct.zamam.co#Global",
+    "reason": "invalid_uuid"
+  },
+  {
+    "link": "vless://1lpxy6haqm@45.15.167.13:443?security=tls&alpn=h2%2Chttp%2F1.1&encryption=none&headerType=none&fp=chrome&type=tcp&flow=xtls-rprx-vision&sni=1lpxy6haqm-451516713-direct.zamam.co#NL",
+    "reason": "invalid_uuid"
   }
 ]
