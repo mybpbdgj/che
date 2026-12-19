@@ -181,18 +181,18 @@
   "Floxu1/UAC-SNI-Spoofer-Android": {
     "default_branch": "main",
     "first_seen": "2026-12-11T05:18:41.398527+00:00",
-    "last_checked": "2026-12-19T03:55:40.134238+00:00",
+    "last_checked": "2026-12-19T11:30:29.701379+00:00",
     "last_link_count": 2,
-    "last_seen": "2026-12-19T03:55:40.134238+00:00",
-    "updated_at": "2026-12-19T02:12:56Z"
+    "last_seen": "2026-12-19T11:30:29.701379+00:00",
+    "updated_at": "2026-12-19T10:53:24Z"
   },
   "Floxu1/UAC-SNI-Spoofer-Windows": {
     "default_branch": "main",
     "first_seen": "2026-12-10T10:52:49.450747+00:00",
-    "last_checked": "2026-12-16T16:45:04.759503+00:00",
+    "last_checked": "2026-12-19T11:30:35.903861+00:00",
     "last_link_count": 9143,
-    "last_seen": "2026-12-16T16:45:04.759503+00:00",
-    "updated_at": "2026-12-16T14:31:32Z"
+    "last_seen": "2026-12-19T11:30:35.903861+00:00",
+    "updated_at": "2026-12-19T10:47:26Z"
   },
   "Hankxuezhang/vps-reality-deploy": {
     "default_branch": "main",
@@ -322,6 +322,14 @@
     "last_seen": "2026-12-16T23:46:19.453319+00:00",
     "updated_at": "2026-12-16T23:39:48Z"
   },
+  "YGGYDW/ToFu": {
+    "default_branch": "main",
+    "first_seen": "2026-12-19T11:30:24.114154+00:00",
+    "last_checked": "2026-12-19T11:30:24.114154+00:00",
+    "last_link_count": 0,
+    "last_seen": "2026-12-19T11:30:24.114154+00:00",
+    "updated_at": "2026-12-19T11:24:31Z"
+  },
   "YuanDevTeam/OneXray": {
     "default_branch": "main",
     "first_seen": "2026-12-17T04:43:23.609505+00:00",
@@ -365,10 +373,10 @@
   "bq2015/FreeProxies": {
     "default_branch": "main",
     "first_seen": "2026-12-15T11:52:02.663856+00:00",
-    "last_checked": "2026-12-17T19:32:19.602296+00:00",
+    "last_checked": "2026-12-19T11:30:24.645585+00:00",
     "last_link_count": 0,
-    "last_seen": "2026-12-17T19:32:19.602296+00:00",
-    "updated_at": "2026-12-17T18:01:33Z"
+    "last_seen": "2026-12-19T11:30:24.645585+00:00",
+    "updated_at": "2026-12-19T11:01:14Z"
   },
   "buddingworld/MitmGUI": {
     "default_branch": "master",
